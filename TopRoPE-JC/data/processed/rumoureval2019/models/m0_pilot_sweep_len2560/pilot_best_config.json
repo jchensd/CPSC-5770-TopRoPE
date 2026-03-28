@@ -1,0 +1,19 @@
+{
+  "recommended_config_name": "m0_l4_d256_h4",
+  "recommended_learning_rate": 0.0002,
+  "recommended_hidden_size": 256,
+  "recommended_num_layers": 4,
+  "recommended_num_heads": 4,
+  "recommended_intermediate_size": 1024,
+  "recommended_dropout": 0.1,
+  "recommended_model_max_length": 2560,
+  "selection_basis": {
+    "config_name": "m0_l4_d256_h4",
+    "learning_rate": 0.0002,
+    "num_trials": 2,
+    "mean_best_dev_macro_f1": 0.5039791122077937,
+    "std_best_dev_macro_f1": 0.01194086118931409,
+    "max_best_dev_macro_f1": 0.5159199733971078,
+    "min_best_dev_macro_f1": 0.49203825101847964
+  }
+}
