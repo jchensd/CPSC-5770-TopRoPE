@@ -1,0 +1,46 @@
+{
+  "variant": "m4_full_toprope",
+  "tree_feature_mode": "real",
+  "evaluation_split": "dev_only",
+  "num_completed_seeds": 1,
+  "completed_seeds": [
+    13
+  ],
+  "latest_seed": 13,
+  "best_epoch": 5,
+  "checkpoint_path": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/rumoureval2019/models/m4_full_toprope_pilot_len2560/seed_13/best_model.pt",
+  "dev_macro_f1": 0.4712049803644631,
+  "dev_accuracy": 0.804040404040404,
+  "dev_per_class_f1": {
+    "support": 0.3974358974358974,
+    "deny": 0.034482758620689655,
+    "query": 0.5641025641025641,
+    "comment": 0.8887987012987013
+  },
+  "final_order_gate": 1.076637625694275,
+  "final_tree_gate": 1.0712318420410156,
+  "final_order_bias_table": [
+    0.0434265062212944,
+    0.009344548918306828,
+    -7.098963396856561e-05,
+    -0.017176570370793343,
+    -0.030488133430480957,
+    -0.03648644685745239,
+    -0.028473934158682823,
+    -0.008505817502737045
+  ],
+  "final_tree_distance_bias_table": [
+    0.04341049864888191,
+    -0.002499801106750965,
+    -0.024291066452860832,
+    -0.04551180452108383,
+    -0.01773175224661827,
+    0.004318891558796167
+  ],
+  "final_direction_bias_table": [
+    0.04341049864888191,
+    -0.013778815045952797,
+    0.0,
+    -0.03257766366004944
+  ]
+}
