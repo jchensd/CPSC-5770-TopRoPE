@@ -1,0 +1,26 @@
+{
+  "add_prefix_space": false,
+  "backend": "tokenizers",
+  "bos_token": "<|endoftext|>",
+  "eos_token": "<|endoftext|>",
+  "errors": "replace",
+  "extra_special_tokens": [
+    "<THREAD>",
+    "<TWITTER>",
+    "<REDDIT>",
+    "<ROOT>",
+    "<POST>",
+    "<EOC>",
+    "<TARGET_START>",
+    "<TARGET_END>",
+    "<ASK_STANCE>",
+    "<URL>",
+    "<USER>",
+    "<EMPTY_POST>"
+  ],
+  "is_local": false,
+  "model_max_length": 1024,
+  "pad_token": "<|endoftext|>",
+  "tokenizer_class": "GPT2Tokenizer",
+  "unk_token": "<|endoftext|>"
+}
