@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>LLM Fine-Tuning: Experimental Design &amp; Implementation Plan</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #c4a000; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #000000; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #000000; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #000000; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+font-size: 16px;
+line-height: 1.5;
+word-wrap: break-word;
+max-width: 980px;
+margin: 0 auto;
+padding: 45px;
+color: #1f2328;
+background-color: #ffffff;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 24px;
+margin-bottom: 16px;
+font-weight: 600;
+line-height: 1.25;
+}
+h1 {
+font-size: 2em;
+padding-bottom: 0.3em;
+border-bottom: 1px solid #d1d9e0;
+}
+h2 {
+font-size: 1.5em;
+padding-bottom: 0.3em;
+border-bottom: 1px solid #d1d9e0;
+}
+h3 { font-size: 1.25em; }
+h4 { font-size: 1em; }
+p, ul, ol, blockquote, table, pre {
+margin-top: 0;
+margin-bottom: 16px;
+}
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+strong { font-weight: 600; }
+code {
+padding: 0.2em 0.4em;
+margin: 0;
+font-size: 85%;
+white-space: break-spaces;
+background-color: rgba(175, 184, 193, 0.2);
+border-radius: 6px;
+font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+pre {
+padding: 16px;
+overflow: auto;
+font-size: 85%;
+line-height: 1.45;
+color: #1f2328;
+background-color: #f6f8fa;
+border-radius: 6px;
+}
+pre code {
+padding: 0;
+margin: 0;
+font-size: 100%;
+background-color: transparent;
+border: 0;
+display: inline;
+overflow: visible;
+line-height: inherit;
+word-wrap: normal;
+}
+blockquote {
+padding: 0 1em;
+color: #656d76;
+border-left: 0.25em solid #d1d9e0;
+}
+table {
+border-spacing: 0;
+border-collapse: collapse;
+display: block;
+width: max-content;
+max-width: 100%;
+overflow: auto;
+}
+table th, table td {
+padding: 6px 13px;
+border: 1px solid #d1d9e0;
+}
+table th {
+font-weight: 600;
+background-color: #f6f8fa;
+}
+table tr {
+background-color: #ffffff;
+border-top: 1px solid #d1d9e0;
+}
+table tr:nth-child(2n) {
+background-color: #f6f8fa;
+}
+hr {
+height: 0.25em;
+padding: 0;
+margin: 24px 0;
+background-color: #d1d9e0;
+border: 0;
+}
+ul, ol {
+padding-left: 2em;
+}
+li + li {
+margin-top: 0.25em;
+}
+img { max-width: 100%; }
+
+pre .kw { color: #cf222e; } 
+pre .dt { color: #0550ae; } 
+pre .dv { color: #0550ae; } 
+pre .st { color: #0a3069; } 
+pre .co { color: #6e7781; } 
+pre .fu { color: #8250df; } 
+pre .im { color: #cf222e; } 
+pre .op { color: #1f2328; } 
+pre .bu { color: #0550ae; } 
+pre .va { color: #1f2328; } 
+code span.kw { color: #cf222e; }
+code span.dt { color: #0550ae; }
+code span.dv { color: #0550ae; }
+code span.st { color: #0a3069; }
+code span.co { color: #6e7781; }
+code span.fu { color: #8250df; }
+code span.im { color: #cf222e; }
+code span.op { color: #1f2328; }
+code span.bu { color: #0550ae; }
+code span.at { color: #116329; }
+@media (prefers-color-scheme: dark) {
+body { color: #e6edf3; background-color: #0d1117; }
+h1, h2 { border-bottom-color: #30363d; }
+a { color: #58a6ff; }
+code { background-color: rgba(110, 118, 129, 0.4); }
+pre { background-color: #161b22; color: #e6edf3; }
+blockquote { color: #8b949e; border-left-color: #30363d; }
+table th, table td { border-color: #30363d; }
+table th { background-color: #161b22; }
+table tr { background-color: #0d1117; border-top-color: #30363d; }
+table tr:nth-child(2n) { background-color: #161b22; }
+hr { background-color: #30363d; }
+}
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">LLM Fine-Tuning: Experimental Design &amp;
+Implementation Plan</h1>
+</header>
+<h1 id="llm-fine-tuning-experimental-design--implementation-plan">LLM
+Fine-Tuning: Experimental Design &amp; Implementation Plan</h1>
+<h2 id="1-baselines--experimental-design">1. Baselines &amp;
+Experimental Design</h2>
+<h3 id="overview">Overview</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Setup</th>
+<th>Base Model</th>
+<th>Topology Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>TreeTop + Gemini</td>
+<td>Gemini (API)</td>
+<td>Input-level serialization</td>
+<td>Reproduce published SOTA</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>TreeTop + LLaMA 3</td>
+<td>LLaMA 3 8B</td>
+<td>Input-level serialization</td>
+<td>Control for model choice</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>LLaMA 3 (flat text)</td>
+<td>LLaMA 3 8B</td>
+<td>None</td>
+<td>Lower bound baseline</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>LLaMA 3 + TopRoPE</td>
+<td>LLaMA 3 8B</td>
+<td>Attention-level bias</td>
+<td><strong>Our contribution</strong></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Graph models (Bi-GCN / RvNN)</td>
+<td>N/A</td>
+<td>Graph neural network</td>
+<td>Non-LLM topology baseline</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comparisons--what-they-prove">Comparisons &amp; What They
+Prove</h3>
+<h4 id="primary-comparisons-all-against-baseline-4">Primary comparisons
+(all against Baseline 4)</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Research Question</th>
+<th>Expected Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4 vs 3</td>
+<td>Does topology at the attention level help at all?</td>
+<td>TopRoPE should significantly outperform flat text</td>
+</tr>
+<tr class="even">
+<td>4 vs 2</td>
+<td>Does attention-level encoding beat input-level encoding?</td>
+<td><strong>Core claim</strong> — TopRoPE should outperform TreeTop on
+same base model</td>
+</tr>
+<tr class="odd">
+<td>4 vs 1</td>
+<td>Does our method beat published SOTA even with a different base
+model?</td>
+<td>TopRoPE + LLaMA 3 should match or beat TreeTop + Gemini</td>
+</tr>
+<tr class="even">
+<td>4 vs 5</td>
+<td>Does LLM + TopRoPE beat purpose-built graph models?</td>
+<td>Shows our method outperforms non-LLM topology-aware approaches</td>
+</tr>
+</tbody>
+</table>
+<h4 id="secondary-comparisons-among-existing-baselines">Secondary
+comparisons (among existing baselines)</h4>
+<table>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Research Question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2 vs 1</td>
+<td>Is TreeTop&#39;s performance Gemini-specific, or does it transfer to
+LLaMA 3?</td>
+</tr>
+<tr class="even">
+<td>2 vs 3</td>
+<td>Does input-level topology serialization help vs. no topology?
+(validates that topology matters)</td>
+</tr>
+<tr class="odd">
+<td>3 vs 5</td>
+<td>Does a strong LLM with no topology still beat graph models that have
+topology?</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ablations-if-time-permits">Ablations (if time permits)</h4>
+<p>Strip components from TopRoPE one at a time to show each tree
+primitive contributes:</p>
+<ul>
+<li>Remove tree distance bias</li>
+<li>Remove ancestor relation flag</li>
+<li>Remove chronological order gap</li>
+<li>Remove per-head learned gating λ^(ℓ,h)</li>
+</ul>
+<h3 id="baseline-details">Baseline Details</h3>
+<p><strong>Baseline 1: TreeTop + Gemini</strong></p>
+<ul>
+<li>Replicate Arora et al. (2024) using Gemini fine-tuning API</li>
+<li>Topology info is serialized into the prompt (e.g., &quot;[depth=3,
+parent=comment_5] ...&quot;)</li>
+</ul>
+<p><strong>Baseline 2: TreeTop + LLaMA 3</strong></p>
+<ul>
+<li>Same input serialization strategy as TreeTop, but on LLaMA 3 8B</li>
+<li>Fine-tune with LoRA (same setup as Baseline 4 for fair
+comparison)</li>
+<li>Isolates the effect of <em>where</em> topology is encoded (input vs.
+attention)</li>
+</ul>
+<p><strong>Baseline 3: LLaMA 3 (flat text, no topology)</strong></p>
+<ul>
+<li>Fine-tune LLaMA 3 8B with LoRA on r/GriefSupport data</li>
+<li>Threads are flattened chronologically as plain text, no tree
+metadata</li>
+<li>Establishes what the LLM can learn from content alone</li>
+</ul>
+<p><strong>Baseline 4: LLaMA 3 + TopRoPE (ours)</strong></p>
+<ul>
+<li>Fine-tune LLaMA 3 8B with LoRA + TopRoPE structural bias</li>
+<li>Standard RoPE handles token-level position</li>
+<li>Learned bias b^(h)_thread injected into attention scores before
+softmax</li>
+<li>Trained parameters: LoRA adapters + bias tables + gating
+scalars</li>
+</ul>
+<p><strong>Baseline 5: Graph models</strong></p>
+<ul>
+<li>Cite existing published numbers where possible (Bi-GCN, RvNN,
+HDSE)</li>
+<li>Reimplement only if results on r/GriefSupport are not available in
+literature</li>
+</ul>
+<h3 id="evaluation">Evaluation</h3>
+<ul>
+<li><strong>Metrics:</strong> AUC-ROC, F1</li>
+<li><strong>Stratification:</strong> By tree depth and branch type</li>
+<li><strong>Special test:</strong> Early detection — predict outcomes
+with partial thread (before full topology revealed)</li>
+<li><strong>Dataset:</strong> r/GriefSupport (87K submissions, 476K
+comments)</li>
+</ul>
+<hr />
+<h2 id="2-implementation-plan">2. Implementation Plan</h2>
+<h3 id="phase-0-environment-setup">Phase 0: Environment Setup</h3>
+<ul>
+<li>Install dependencies: <code>transformers</code>, <code>peft</code>,
+<code>trl</code>, <code>datasets</code>, <code>torch</code></li>
+<li>Get HuggingFace access to <code>meta-llama/Meta-Llama-3-8B</code>
+(accept license, <code>huggingface-cli login</code>)</li>
+<li>Verify GPU access (A100 or L4 is sufficient for LoRA
+fine-tuning)</li>
+</ul>
+<h3 id="phase-1-data-pipeline">Phase 1: Data Pipeline</h3>
+<ul>
+<li>Flatten r/GriefSupport threads chronologically into token
+sequences</li>
+<li>For each thread, precompute tree primitives for every comment pair:
+<ul>
+<li>Tree distance (via LCA)</li>
+<li>Ancestor relation flag (is one an ancestor of the other?)</li>
+<li>Chronological order gap</li>
+<li>Direction type (parent→child, sibling, etc.)</li>
+</ul></li>
+<li>Bucket large numeric features (T5-style log bucketing)</li>
+<li>Build structural bias matrices from these primitives</li>
+<li>Format data for HuggingFace <code>datasets</code>:
+<ul>
+<li>Baseline 2: serialize topology into prompt text</li>
+<li>Baseline 3: flat text only</li>
+<li>Baseline 4: flat text + precomputed bias matrices as extra
+inputs</li>
+</ul></li>
+<li>Create train/val/test splits</li>
+</ul>
+<h3 id="phase-2-baseline-3--vanilla-llama-3-fine-tune-start-here">Phase
+2: Baseline 3 — Vanilla LLaMA 3 Fine-Tune (start here)</h3>
+<p>The simplest baseline. Gets the full pipeline working end-to-end.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> transformers <span class="im">import</span> AutoModelForCausalLM, AutoTokenizer</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> peft <span class="im">import</span> LoraConfig, get_peft_model</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> trl <span class="im">import</span> SFTTrainer, SFTConfig</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>model_id <span class="op">=</span> <span class="st">&quot;meta-llama/Meta-Llama-3-8B&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> AutoModelForCausalLM.from_pretrained(model_id, torch_dtype<span class="op">=</span><span class="st">&quot;bfloat16&quot;</span>, device_map<span class="op">=</span><span class="st">&quot;auto&quot;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>tokenizer <span class="op">=</span> AutoTokenizer.from_pretrained(model_id)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>lora_config <span class="op">=</span> LoraConfig(</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    r<span class="op">=</span><span class="dv">16</span>, lora_alpha<span class="op">=</span><span class="dv">32</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    target_modules<span class="op">=</span>[<span class="st">&quot;q_proj&quot;</span>, <span class="st">&quot;k_proj&quot;</span>, <span class="st">&quot;v_proj&quot;</span>, <span class="st">&quot;o_proj&quot;</span>],</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    task_type<span class="op">=</span><span class="st">&quot;CAUSAL_LM&quot;</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> get_peft_model(model, lora_config)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>trainer <span class="op">=</span> SFTTrainer(</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    model<span class="op">=</span>model,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    train_dataset<span class="op">=</span>train_dataset,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    eval_dataset<span class="op">=</span>val_dataset,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    args<span class="op">=</span>SFTConfig(output_dir<span class="op">=</span><span class="st">&quot;./baseline3_output&quot;</span>, ...),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>trainer.train()</span></code></pre></div>
+<h3 id="phase-3-baseline-2--treetop-on-llama-3">Phase 3: Baseline 2 —
+TreeTop on LLaMA 3</h3>
+<ul>
+<li>Same pipeline as Phase 2, but prepend topology metadata to each
+comment in the prompt</li>
+<li>E.g.,
+<code>&quot;[depth=3, parent=c5, siblings=2] Actually I think...&quot;</code>
+before each comment</li>
+<li>Same LoRA config, same training setup — only data formatting
+changes</li>
+</ul>
+<h3 id="phase-4-baseline-4--toprope-our-method">Phase 4: Baseline 4 —
+TopRoPE (Our Method)</h3>
+<p>The core contribution. Requires modifying the attention
+mechanism.</p>
+<p><strong>Step 1: Understand LLaMA 3 attention</strong></p>
+<ul>
+<li>Read <code>transformers/models/llama/modeling_llama.py</code>,
+specifically <code>LlamaAttention</code></li>
+<li>Identify where <code>apply_rotary_pos_emb(q, k, cos, sin)</code> is
+called</li>
+<li>Identify where
+<code>attn_weights = torch.matmul(query, key.transpose(-2, -1))</code>
+happens</li>
+</ul>
+<p><strong>Step 2: Implement TopRoPE bias injection</strong></p>
+<ul>
+<li>Create a <code>TopRoPEBias</code> module with learnable parameters:
+<ul>
+<li><code>b_thread</code>: bias table of shape
+<code>(num_heads, num_buckets, num_relation_types)</code></li>
+<li><code>lambda_gate</code>: per-layer, per-head scalar of shape
+<code>(num_layers, num_heads)</code></li>
+</ul></li>
+<li>In the attention forward pass, after Q·K^T and before softmax:
+<pre><code>attn_weights = Q_rope @ K_rope.T / sqrt(d_h)
+attn_weights += lambda_gate[layer, head] * bias_matrix  # &lt;-- TopRoPE injection
+attn_weights += causal_mask
+attn_weights = softmax(attn_weights)</code></pre></li>
+</ul>
+<p><strong>Step 3: Subclass LlamaAttention</strong></p>
+<ul>
+<li>Override the forward method to inject the bias</li>
+<li>Register <code>TopRoPEBias</code> parameters so they&#39;re trainable
+alongside LoRA</li>
+<li>Pass precomputed structural bias matrices through the model&#39;s
+forward call</li>
+</ul>
+<p><strong>Step 4: Train</strong></p>
+<ul>
+<li>LoRA adapters train the base model capacity</li>
+<li>TopRoPE bias tables + gating scalars train the topology
+awareness</li>
+<li>Same optimizer/scheduler as Baseline 3 for fair comparison</li>
+</ul>
+<h3 id="phase-5-baseline-1--treetop--gemini">Phase 5: Baseline 1 —
+TreeTop + Gemini</h3>
+<ul>
+<li>Use Gemini fine-tuning API (or in-context learning, depending on
+original paper)</li>
+<li>Format data with TreeTop serialization</li>
+<li>Run evaluation on same test set</li>
+</ul>
+<h3 id="phase-6-evaluation--analysis">Phase 6: Evaluation &amp;
+Analysis</h3>
+<ul>
+<li>Run all baselines on test set</li>
+<li>Compute AUC-ROC, F1 overall and stratified by tree depth/branch
+type</li>
+<li>Run early detection experiments (truncate threads at different
+timestamps)</li>
+<li>Run ablations on TopRoPE components if time permits</li>
+<li>Statistical significance tests (paired bootstrap or McNemar&#39;s)</li>
+</ul>
+<hr />
+<h2 id="3-where-nanochat-master-helps-and-doesnt">3. Where
+nanochat-master Helps and Doesn&#39;t</h2>
+<h3 id="useful-as-reference">Useful as reference</h3>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Where in nanochat</th>
+<th>Why useful</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RoPE implementation</td>
+<td><code>nanochat/gpt.py</code> (rotation matrices,
+<code>apply_rotary_pos_emb</code>)</td>
+<td>Understand the exact mechanics you&#39;re extending</td>
+</tr>
+<tr class="even">
+<td>Attention forward pass</td>
+<td><code>nanochat/gpt.py</code> (<code>Attention</code> class)</td>
+<td>See how Q/K rotation + attention scores work end-to-end</td>
+</tr>
+<tr class="odd">
+<td>Causal masking</td>
+<td><code>nanochat/gpt.py</code></td>
+<td>Reference for how masking is applied before softmax</td>
+</tr>
+<tr class="even">
+<td>SFT on conversations</td>
+<td><code>scripts/chat_sft.py</code></td>
+<td>Loss masking on specific turns, conversation formatting</td>
+</tr>
+<tr class="odd">
+<td>Training loop structure</td>
+<td><code>scripts/base_train.py</code></td>
+<td>Clean example of LR scheduling, gradient accumulation, eval
+loops</td>
+</tr>
+</tbody>
+</table>
+<h3 id="not-applicable-to-our-project">Not applicable to our
+project</h3>
+<table>
+<thead>
+<tr class="header">
+<th>nanochat does</th>
+<th>We need instead</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Trains from scratch (random init)</td>
+<td>Fine-tune pretrained LLaMA 3</td>
+<td>We leverage existing language knowledge, not training a new LM</td>
+</tr>
+<tr class="even">
+<td>Full parameter training</td>
+<td>LoRA / PEFT</td>
+<td>We can&#39;t afford full fine-tune of 8B params; also better for
+controlled experiments</td>
+</tr>
+<tr class="odd">
+<td>MuonAdamW optimizer</td>
+<td>AdamW (standard for LoRA)</td>
+<td>Muon is designed for from-scratch training; LoRA fine-tuning uses
+standard AdamW</td>
+</tr>
+<tr class="even">
+<td>8xH100 requirement</td>
+<td>Single A100/L4 sufficient</td>
+<td>LoRA + bfloat16 fits in ~20GB VRAM</td>
+</tr>
+<tr class="odd">
+<td>Flat sequential text input</td>
+<td>Tree-structured thread input with structural bias matrices</td>
+<td>Our data has topology; nanochat has no concept of this</td>
+</tr>
+<tr class="even">
+<td>Custom tokenizer (BPE from scratch)</td>
+<td>LLaMA 3 tokenizer (already trained)</td>
+<td>We use the pretrained model&#39;s tokenizer</td>
+</tr>
+<tr class="odd">
+<td>Custom model architecture</td>
+<td>HuggingFace LLaMA 3 with attention modification</td>
+<td>We modify an existing architecture, not build a new one</td>
+</tr>
+</tbody>
+</table>
+<h3 id="for-jingyi">For Jingyi</h3>
+<blockquote>
+<p>nanochat is valuable as a <strong>reference implementation</strong>
+for understanding RoPE mechanics and clean training code. However, our
+project fine-tunes a pretrained LLM (not training from scratch), uses
+LoRA (not full parameter training), and requires tree-structured
+attention biases (not flat sequential input). We use HuggingFace
+<code>transformers</code> + <code>peft</code> as our primary framework,
+with nanochat as a reference for the attention/RoPE internals we&#39;re
+modifying.</p>
+</blockquote>
+</body>
+</html>
