@@ -1,0 +1,154 @@
+[
+  {
+    "thread_id": "553480082996879360",
+    "split": "dev",
+    "platform": "twitter",
+    "event": "charliehebdo",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/train_extracted/rumoureval-2019-training-data/twitter-english/charliehebdo/553480082996879360",
+    "error": "Missing parent 553485679129534464 for post 553495625527209985 in thread 553480082996879360"
+  },
+  {
+    "thread_id": "443938194715713536",
+    "split": "test",
+    "platform": "twitter",
+    "event": "african-american",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/african-american/443938194715713536",
+    "error": "Parent mismatch for post 443939729071820801: structure.json says 443938194715713536, raw JSON says 443938855155032064"
+  },
+  {
+    "thread_id": "774165935041093633",
+    "split": "test",
+    "platform": "twitter",
+    "event": "african-american",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/african-american/774165935041093633",
+    "error": "Parent mismatch for post 774215338787352576: structure.json says 774165935041093633, raw JSON says 774214641652203520"
+  },
+  {
+    "thread_id": "909084965035487232",
+    "split": "test",
+    "platform": "twitter",
+    "event": "african-american",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/african-american/909084965035487232",
+    "error": "Parent mismatch for post 909086108897677312: structure.json says 909084965035487232, raw JSON says 909085971714658304"
+  },
+  {
+    "thread_id": "986750534886424576",
+    "split": "test",
+    "platform": "twitter",
+    "event": "barbara-bush",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/barbara-bush/986750534886424576",
+    "error": "Parent mismatch for post 986751690467557376: structure.json says 986750534886424576, raw JSON says 986751085862948864"
+  },
+  {
+    "thread_id": "986801053168488449",
+    "split": "test",
+    "platform": "twitter",
+    "event": "barbara-bush",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/barbara-bush/986801053168488449",
+    "error": "Parent mismatch for post 986802436278030336: structure.json says 986801053168488449, raw JSON says 986802280853856256"
+  },
+  {
+    "thread_id": "987323105524768769",
+    "split": "test",
+    "platform": "twitter",
+    "event": "barbara-bush",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/barbara-bush/987323105524768769",
+    "error": "Parent mismatch for post 987324882726744065: structure.json says 987323105524768769, raw JSON says 987323413453770753"
+  },
+  {
+    "thread_id": "987801763850809344",
+    "split": "test",
+    "platform": "twitter",
+    "event": "barbara-bush",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/barbara-bush/987801763850809344",
+    "error": "Parent mismatch for post 987816276495040512: structure.json says 987801763850809344, raw JSON says 987802270585638913"
+  },
+  {
+    "thread_id": "784071228248109057",
+    "split": "test",
+    "platform": "twitter",
+    "event": "clinton-ads",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/clinton-ads/784071228248109057",
+    "error": "Parent mismatch for post 784072094237810688: structure.json says 784071228248109057, raw JSON says 784071847100821504"
+  },
+  {
+    "thread_id": "784216706080178176",
+    "split": "test",
+    "platform": "twitter",
+    "event": "clinton-ads",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/clinton-ads/784216706080178176",
+    "error": "Parent mismatch for post 784228767262646272: structure.json says 784216706080178176, raw JSON says 784225232437456896"
+  },
+  {
+    "thread_id": "904200288059494400",
+    "split": "test",
+    "platform": "twitter",
+    "event": "fire-ants",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/fire-ants/904200288059494400",
+    "error": "Parent mismatch for post 904208233312555008: structure.json says 904200288059494400, raw JSON says 904207996565184512"
+  },
+  {
+    "thread_id": "903336023362547715",
+    "split": "test",
+    "platform": "twitter",
+    "event": "harvey-donations",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/harvey-donations/903336023362547715",
+    "error": "Parent mismatch for post 903683758687182848: structure.json says 903336023362547715, raw JSON says 903608577721475075"
+  },
+  {
+    "thread_id": "903528113631584256",
+    "split": "test",
+    "platform": "twitter",
+    "event": "harvey-donations",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/harvey-donations/903528113631584256",
+    "error": "Parent mismatch for post 903538882364542977: structure.json says 903528113631584256, raw JSON says 903532987945328641"
+  },
+  {
+    "thread_id": "904762977185808385",
+    "split": "test",
+    "platform": "twitter",
+    "event": "inflatable-dam",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/inflatable-dam/904762977185808385",
+    "error": "Parent mismatch for post 904768418884276224: structure.json says 904762977185808385, raw JSON says 904763943557718016"
+  },
+  {
+    "thread_id": "872300483272114177",
+    "split": "test",
+    "platform": "twitter",
+    "event": "lawn-tornado",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/lawn-tornado/872300483272114177",
+    "error": "Parent mismatch for post 872303411055689729: structure.json says 872300483272114177, raw JSON says 872300816870330370"
+  },
+  {
+    "thread_id": "905541650541420546",
+    "split": "test",
+    "platform": "twitter",
+    "event": "virgin-weapons",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/virgin-weapons/905541650541420546",
+    "error": "Parent mismatch for post 905609611549577218: structure.json says 905541650541420546, raw JSON says 905605595486715904"
+  },
+  {
+    "thread_id": "906170027937849345",
+    "split": "test",
+    "platform": "twitter",
+    "event": "virgin-weapons",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/virgin-weapons/906170027937849345",
+    "error": "Parent mismatch for post 906187355878514692: structure.json says 906170027937849345, raw JSON says 906184103455629313"
+  },
+  {
+    "thread_id": "939234401681944576",
+    "split": "test",
+    "platform": "twitter",
+    "event": "wildfires-deduction",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/wildfires-deduction/939234401681944576",
+    "error": "Parent mismatch for post 939236149070929920: structure.json says 939234401681944576, raw JSON says 939235864932159488"
+  },
+  {
+    "thread_id": "951976286301204480",
+    "split": "test",
+    "platform": "twitter",
+    "event": "wildfires-deduction",
+    "thread_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/raw/rumoureval2019_extracted/rumoureval2019/test_extracted/rumoureval-2019-test-data/twitter-en-test-data/wildfires-deduction/951976286301204480",
+    "error": "Parent mismatch for post 951977378753818624: structure.json says 951976286301204480, raw JSON says 951976715357573121"
+  }
+]

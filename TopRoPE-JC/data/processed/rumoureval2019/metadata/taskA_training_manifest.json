@@ -1,0 +1,41 @@
+{
+  "label2id": {
+    "support": 0,
+    "deny": 1,
+    "query": 2,
+    "comment": 3
+  },
+  "id2label": {
+    "0": "support",
+    "1": "deny",
+    "2": "query",
+    "3": "comment"
+  },
+  "train_label_counts": {
+    "support": 925,
+    "comment": 3519,
+    "query": 395,
+    "deny": 378
+  },
+  "class_weights": {
+    "by_label": {
+      "support": 0.6609690183633499,
+      "deny": 1.6174506401748638,
+      "query": 1.5478388404711356,
+      "comment": 0.17374150099065036
+    },
+    "by_id": {
+      "0": 0.6609690183633499,
+      "1": 1.6174506401748638,
+      "2": 1.5478388404711356,
+      "3": 0.17374150099065036
+    }
+  },
+  "tokenizer_dir": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/rumoureval2019/tokenizer_gpt2_taskA",
+  "taska_train_jsonl": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/rumoureval2019/taskA_examples/taskA_train.jsonl",
+  "taska_dev_jsonl": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/rumoureval2019/taskA_examples/taskA_dev.jsonl",
+  "taska_test_jsonl": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/rumoureval2019/taskA_examples/taskA_test.jsonl",
+  "taska_train_reply_jsonl": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/rumoureval2019/taskA_examples/taskA_train_reply_only.jsonl",
+  "taska_dev_reply_jsonl": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/rumoureval2019/taskA_examples/taskA_dev_reply_only.jsonl",
+  "taska_test_reply_jsonl": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/rumoureval2019/taskA_examples/taskA_test_reply_only.jsonl"
+}

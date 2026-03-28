@@ -1,0 +1,82 @@
+{
+  "train": {
+    "num_examples": 5217,
+    "label_counts": {
+      "support": 925,
+      "comment": 3519,
+      "query": 395,
+      "deny": 378
+    },
+    "mean_visible_posts": 17.73164654015718,
+    "max_visible_posts": 207,
+    "mean_target_depth": 2.333908376461568,
+    "max_target_depth": 24,
+    "mean_parent_gap": 8.18200408997955,
+    "max_parent_gap": 199
+  },
+  "dev": {
+    "num_examples": 1485,
+    "label_counts": {
+      "deny": 82,
+      "comment": 1181,
+      "support": 102,
+      "query": 120
+    },
+    "mean_visible_posts": 41.53804713804714,
+    "max_visible_posts": 200,
+    "mean_target_depth": 2.249158249158249,
+    "max_target_depth": 13,
+    "mean_parent_gap": 26.1147201105736,
+    "max_parent_gap": 195
+  },
+  "test": {
+    "num_examples": 1827,
+    "label_counts": {},
+    "mean_visible_posts": 40.13464696223317,
+    "max_visible_posts": 268,
+    "mean_target_depth": 1.8357963875205254,
+    "max_target_depth": 10,
+    "mean_parent_gap": 26.893470790378007,
+    "max_parent_gap": 252
+  },
+  "train_reply_only": {
+    "num_examples": 4890,
+    "label_counts": {
+      "comment": 3508,
+      "query": 373,
+      "deny": 367,
+      "support": 642
+    },
+    "mean_visible_posts": 18.850511247443762,
+    "max_visible_posts": 207,
+    "mean_target_depth": 2.4899795501022495,
+    "max_target_depth": 24,
+    "mean_parent_gap": 8.18200408997955,
+    "max_parent_gap": 199
+  },
+  "dev_reply_only": {
+    "num_examples": 1447,
+    "label_counts": {
+      "comment": 1181,
+      "deny": 79,
+      "support": 73,
+      "query": 114
+    },
+    "mean_visible_posts": 42.60262612301313,
+    "max_visible_posts": 200,
+    "mean_target_depth": 2.3082239115411194,
+    "max_target_depth": 13,
+    "mean_parent_gap": 26.1147201105736,
+    "max_parent_gap": 195
+  },
+  "test_reply_only": {
+    "num_examples": 1746,
+    "label_counts": {},
+    "mean_visible_posts": 41.950171821305844,
+    "max_visible_posts": 268,
+    "mean_target_depth": 1.9209621993127148,
+    "max_target_depth": 10,
+    "mean_parent_gap": 26.893470790378007,
+    "max_parent_gap": 252
+  }
+}
