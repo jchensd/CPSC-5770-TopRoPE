@@ -7,7 +7,7 @@
 | # | Setup | Base Model | Topology Method | Purpose |
 |---|-------|-----------|----------------|---------|
 | 1 | TreeTop + Gemini | Gemini (API) | Input-level serialization | Reproduce published SOTA |
-| 2 | TreeTop + LLaMA 3 | LLaMA 3 8B | Input-level serialization | Control for model choice |
+| 2 | TreeTop + LLaMA 3 (topology + task-specific) | LLaMA 3 8B | Input-level serialization | Control for model choice |
 | 3 | LLaMA 3 (flat text) | LLaMA 3 8B | None | Lower bound baseline |
 | 4 | LLaMA 3 + TopRoPE | LLaMA 3 8B | Attention-level bias | **Our contribution** |
 | 5 | Graph models (Bi-GCN / RvNN) | N/A | Graph neural network | Non-LLM topology baseline |

@@ -1,0 +1,24 @@
+# Baseline 3: Vanilla LLaMA 3 + LoRA (flat text, no topology)
+baseline: baseline3
+model_name: meta-llama/Meta-Llama-3-8B
+
+# LoRA
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+# Data
+max_length: 2048
+
+# Training (higher LR for LoRA — 2e-5 was too conservative)
+batch_size: 4
+gradient_accumulation_steps: 4
+num_epochs: 15
+lr: 1.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+patience: 5
+
+# Memory optimization
+load_in_8bit: false

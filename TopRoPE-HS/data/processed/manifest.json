@@ -1,0 +1,49 @@
+{
+  "label2id": {
+    "support": 0,
+    "deny": 1,
+    "query": 2,
+    "comment": 3
+  },
+  "id2label": {
+    "0": "support",
+    "1": "deny",
+    "2": "query",
+    "3": "comment"
+  },
+  "class_weights": {
+    "support": 1.41,
+    "comment": 0.3706308610400682,
+    "query": 3.301898734177215,
+    "deny": 3.4503968253968256
+  },
+  "class_weights_list": [
+    1.41,
+    3.4503968253968256,
+    3.301898734177215,
+    0.3706308610400682
+  ],
+  "split_counts": {
+    "train": 5217,
+    "dev": 1485,
+    "test": 1827
+  },
+  "train_label_distribution": {
+    "support": 925,
+    "comment": 3519,
+    "query": 395,
+    "deny": 378
+  },
+  "special_tokens": [
+    "<THREAD>",
+    "<TWITTER>",
+    "<REDDIT>",
+    "<ROOT>",
+    "<POST>",
+    "<EOC>",
+    "<TARGET_START>",
+    "<TARGET_END>",
+    "<ASK_STANCE>",
+    "<URL>"
+  ]
+}

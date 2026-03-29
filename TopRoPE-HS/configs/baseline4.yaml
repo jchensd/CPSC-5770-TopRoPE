@@ -1,0 +1,30 @@
+# Baseline 4: LLaMA 3 + LoRA + TopRoPE (our contribution)
+baseline: baseline4
+model_name: meta-llama/Meta-Llama-3-8B
+
+# LoRA
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+# TopRoPE
+num_order_buckets: 8
+num_tree_distance_buckets: 6
+num_direction_types: 4
+toprope_lr: 1.0e-3
+
+# Data
+max_length: 2048
+
+# Training
+batch_size: 4
+gradient_accumulation_steps: 4
+num_epochs: 10
+lr: 2.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+patience: 3
+
+# Memory optimization
+load_in_8bit: false
