@@ -1,0 +1,32 @@
+{
+  "num_examples": 35000,
+  "train_count": 31500,
+  "dev_count": 3500,
+  "task_counts": {
+    "num_children": 5000,
+    "are_two_hop_neighbors": 5000,
+    "is_leaf": 5000,
+    "within_subtree": 5000,
+    "node_level": 5000,
+    "same_level": 5000,
+    "are_one_hop_neighbors": 5000
+  },
+  "label_14cls_map": {
+    "are_one_hop_neighbors_Yes": 0,
+    "are_one_hop_neighbors_No": 1,
+    "are_two_hop_neighbors_Yes": 2,
+    "are_two_hop_neighbors_No": 3,
+    "within_subtree_Yes": 4,
+    "within_subtree_No": 5,
+    "same_level_Yes": 6,
+    "same_level_No": 7,
+    "num_children_Yes": 8,
+    "num_children_No": 9,
+    "is_leaf_Yes": 10,
+    "is_leaf_No": 11,
+    "node_level_Yes": 12,
+    "node_level_No": 13
+  },
+  "num_labels": 14,
+  "has_tree_metadata": true
+}

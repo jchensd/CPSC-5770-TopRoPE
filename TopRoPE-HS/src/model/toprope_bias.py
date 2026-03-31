@@ -44,58 +44,48 @@ class TopRoPEBias(nn.Module):
         B, seq_len = attention_mask_2d.shape
         device = attention_mask_2d.device
 
-        # Start with causal mask: 0 for allowed, -inf for masked
-        causal = torch.triu(
-            torch.full((seq_len, seq_len), float("-inf"), device=device, dtype=dtype),
-            diagonal=1
-        )  # [seq_len, seq_len]
-
-        # Padding mask: -inf for pad tokens
-        # pad_mask[b, i, j] = -inf if token j is padding
-        pad_mask = (1.0 - attention_mask_2d.float()).unsqueeze(1) * float("-inf")  # [B, 1, seq_len]
-        pad_mask = pad_mask.to(dtype)
-
-        # Combine causal + padding into base mask [B, 1, seq_len, seq_len]
-        base_mask = causal.unsqueeze(0).unsqueeze(0) + pad_mask.unsqueeze(2)  # broadcast
+        # Build boolean masks (no -inf yet, no gradients through these)
+        # Causal: True where allowed (j <= i)
+        causal_bool = ~torch.triu(torch.ones(seq_len, seq_len, device=device, dtype=torch.bool), diagonal=1)
+        # Padding: True where real token (not pad)
+        pad_bool = attention_mask_2d.bool()  # [B, seq_len]
+        # Combined: allowed if causal AND key is not pad
+        allowed = causal_bool.unsqueeze(0) & pad_bool.unsqueeze(1)  # [B, seq_len, seq_len]
 
         # Build TopRoPE bias for token pairs
-        # Map each token pair to their comment pair indices
         ci = token_comment_indices  # [B, seq_len]
+        ci_clamped = ci.clamp(min=0)
 
-        # Clamp to valid range for indexing (use 0 for -1 sentinel, mask out later)
-        ci_clamped = ci.clamp(min=0)  # [B, seq_len]
-
-        # Get comment indices for query (i) and key (j) dimensions
         ci_i = ci_clamped.unsqueeze(2).expand(-1, -1, seq_len)  # [B, seq_len, seq_len]
-        ci_j = ci_clamped.unsqueeze(1).expand(-1, seq_len, -1)  # [B, seq_len, seq_len]
+        ci_j = ci_clamped.unsqueeze(1).expand(-1, seq_len, -1)
 
-        # Gather comment-pair features using advanced indexing
         batch_idx = torch.arange(B, device=device).view(B, 1, 1).expand(-1, seq_len, seq_len)
 
-        tree_dist_bucket_ij = comment_tree_distance_buckets[batch_idx, ci_i, ci_j]  # [B, seq_len, seq_len]
+        tree_dist_bucket_ij = comment_tree_distance_buckets[batch_idx, ci_i, ci_j]
         dir_id_ij = comment_direction_ids[batch_idx, ci_i, ci_j]
         order_gap_bucket_ij = comment_order_gap_buckets[batch_idx, ci_i, ci_j]
 
-        # Look up bias values from learned tables
-        tree_dist_bias = self.tree_distance_bias_table[tree_dist_bucket_ij]  # [B, seq_len, seq_len]
+        # Look up bias values from learned tables (float32 for stability)
+        tree_dist_bias = self.tree_distance_bias_table[tree_dist_bucket_ij]
         dir_bias = self.direction_bias_table[dir_id_ij]
         order_bias = self.order_bias_table[order_gap_bucket_ij]
 
-        # Combine: tree_gate * (tree_dist + direction) + order_gate * order
         toprope_bias = (
             self.tree_gate * (tree_dist_bias + dir_bias) +
             self.order_gate * order_bias
         )
 
-        # Zero out bias where either token is not mapped to a comment (sentinel = -1)
-        valid_i = (ci >= 0).unsqueeze(2).expand(-1, -1, seq_len)  # [B, seq_len, seq_len]
+        # Zero out bias for non-comment tokens (sentinel = -1)
+        valid_i = (ci >= 0).unsqueeze(2).expand(-1, -1, seq_len)
         valid_j = (ci >= 0).unsqueeze(1).expand(-1, seq_len, -1)
-        valid_mask = valid_i & valid_j
-        toprope_bias = toprope_bias * valid_mask.float()
+        toprope_bias = toprope_bias * (valid_i & valid_j).float()
 
-        # Add TopRoPE bias to base mask [B, 1, seq_len, seq_len]
-        toprope_bias = toprope_bias.unsqueeze(1).to(dtype)
-        final_mask = base_mask + toprope_bias
+        # Build final mask: start from TopRoPE bias (finite everywhere),
+        # then set disallowed positions to a large negative value (NOT -inf)
+        # Using -1e9 instead of -inf avoids NaN gradients in bfloat16
+        MASK_VALUE = -1e9
+        final_mask = toprope_bias.unsqueeze(1).to(dtype)  # [B, 1, seq_len, seq_len]
+        final_mask = final_mask.masked_fill(~allowed.unsqueeze(1), MASK_VALUE)
 
         return final_mask
 

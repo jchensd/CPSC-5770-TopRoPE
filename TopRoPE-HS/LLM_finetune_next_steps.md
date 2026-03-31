@@ -4,32 +4,24 @@
 
 ### Overview
 
-| # | Setup | Base Model | Topology Method | Purpose |
-|---|-------|-----------|----------------|---------|
-| 1 | TreeTop + Gemini | Gemini (API) | Input-level serialization | Reproduce published SOTA |
-| 2 | TreeTop + LLaMA 3 (topology + task-specific) | LLaMA 3 8B | Input-level serialization | Control for model choice |
-| 3 | LLaMA 3 (flat text) | LLaMA 3 8B | None | Lower bound baseline |
-| 4 | LLaMA 3 + TopRoPE | LLaMA 3 8B | Attention-level bias | **Our contribution** |
-| 5 | Graph models (Bi-GCN / RvNN) | N/A | Graph neural network | Non-LLM topology baseline |
+| # | Setup | Base Model | Topology Method | Pre-training | Purpose |
+|---|-------|-----------|----------------|-------------|---------|
+| 1 | LLaMA 3 + LoRA (flat text) | LLaMA 3 8B | None | No | Lower bound baseline |
+| 2 | LLaMA 3 + LoRA + TreeTop serialization | LLaMA 3 8B | Input-level serialization | No | Control for input-level topology |
+| 3 | LLaMA 3 + LoRA + TreeTop serialization (two-stage) | LLaMA 3 8B | Input-level serialization | Yes (structural tasks) | TreeTop reproduction with pre-training |
+| 4 | LLaMA 3 + LoRA + TopRoPE (two-stage) | LLaMA 3 8B | Attention-level bias | Yes (structural tasks) | **Our contribution** |
+| 5 | Graph models (Bi-GCN / RvNN) | N/A | Graph neural network | N/A | Non-LLM topology baseline |
 
 ### Comparisons & What They Prove
 
-#### Primary comparisons (all against Baseline 4)
+#### Primary comparisons
 
 | Comparison | Research Question | Expected Outcome |
 |---|---|---|
-| 4 vs 3 | Does topology at the attention level help at all? | TopRoPE should significantly outperform flat text |
-| 4 vs 2 | Does attention-level encoding beat input-level encoding? | **Core claim** — TopRoPE should outperform TreeTop on same base model |
-| 4 vs 1 | Does our method beat published SOTA even with a different base model? | TopRoPE + LLaMA 3 should match or beat TreeTop + Gemini |
-| 4 vs 5 | Does LLM + TopRoPE beat purpose-built graph models? | Shows our method outperforms non-LLM topology-aware approaches |
-
-#### Secondary comparisons (among existing baselines)
-
-| Comparison | Research Question |
-|---|---|
-| 2 vs 1 | Is TreeTop's performance Gemini-specific, or does it transfer to LLaMA 3? |
-| 2 vs 3 | Does input-level topology serialization help vs. no topology? (validates that topology matters) |
-| 3 vs 5 | Does a strong LLM with no topology still beat graph models that have topology? |
+| 1 vs 2 | Does topology in the prompt help at all? | TreeTop serialization should outperform flat text |
+| 2 vs 3 | Does structural pre-training help? | Pre-training should improve over direct fine-tuning |
+| 3 vs 4 | Does attention-level encoding beat input-level encoding? | **Core claim** — TopRoPE should outperform TreeTop |
+| 4 vs 5 | Does LLM + TopRoPE beat purpose-built graph models? | Shows our method outperforms non-LLM approaches |
 
 #### Ablations (if time permits)
 
@@ -41,162 +33,164 @@ Strip components from TopRoPE one at a time to show each tree primitive contribu
 
 ### Baseline Details
 
-**Baseline 1: TreeTop + Gemini**
-- Replicate Arora et al. (2024) using Gemini fine-tuning API
-- Topology info is serialized into the prompt (e.g., "[depth=3, parent=comment_5] ...")
-
-**Baseline 2: TreeTop + LLaMA 3**
-- Same input serialization strategy as TreeTop, but on LLaMA 3 8B
-- Fine-tune with LoRA (same setup as Baseline 4 for fair comparison)
-- Isolates the effect of *where* topology is encoded (input vs. attention)
-
-**Baseline 3: LLaMA 3 (flat text, no topology)**
-- Fine-tune LLaMA 3 8B with LoRA on r/GriefSupport data
+**Baseline 1: LLaMA 3 (flat text, no topology)**
+- Fine-tune LLaMA 3 8B with LoRA (r=64) on RumourEval 2019
 - Threads are flattened chronologically as plain text, no tree metadata
 - Establishes what the LLM can learn from content alone
+- **Result: 0.554 macro-F1** ✅
 
-**Baseline 4: LLaMA 3 + TopRoPE (ours)**
-- Fine-tune LLaMA 3 8B with LoRA + TopRoPE structural bias
-- Standard RoPE handles token-level position
-- Learned bias b^(h)_thread injected into attention scores before softmax
-- Trained parameters: LoRA adapters + bias tables + gating scalars
+**Baseline 2: TreeTop + LLaMA 3**
+- Same LoRA setup as Baseline 1, but with TreeTop-style serialization
+- Each comment encoded as `⟨Comment-ID, User-ID, Content, Parent, depth⟩` (Arora et al. 2024)
+- Isolates the effect of having topology metadata in the prompt
+- **Result: 0.560 macro-F1** ✅
+
+**Baseline 3: TreeTop + LLaMA 3 (two-stage)**
+- Stage 1: Fine-tune LoRA on structural QA tasks (is_leaf, one_hop, same_level, etc.) from GriefSupport data (31.5K examples, 14-class head)
+- Stage 2: Load Stage 1 checkpoint, fine-tune on RumourEval with TreeTop serialization
+- Tests whether structural pre-training improves downstream stance classification
+- **Result: pending** 🔄
+
+**Baseline 4: LLaMA 3 + TopRoPE (two-stage, our contribution)**
+- Same two-stage pipeline as Baseline 3, but with TopRoPE attention bias
+- TopRoPE injects tree distance, ancestor relation, and chronological order directly into attention logits
+- Stage 1: LoRA + TopRoPE learn topology from structural tasks
+- Stage 2: Both carry over; the attention-level bias provides structural signal that serialization alone cannot
+- **Result: pending** 🔄
 
 **Baseline 5: Graph models**
 - Cite existing published numbers where possible (Bi-GCN, RvNN, HDSE)
-- Reimplement only if results on r/GriefSupport are not available in literature
+- Reimplement only if results on the same task/dataset are not available in literature
 
 ### Evaluation
 
-- **Metrics:** AUC-ROC, F1
-- **Stratification:** By tree depth and branch type
-- **Special test:** Early detection — predict outcomes with partial thread (before full topology revealed)
-- **Dataset:** r/GriefSupport (87K submissions, 476K comments)
+- **Task:** RumourEval 2019 Task A — stance classification (support/deny/query/comment)
+- **Metrics:** Macro-F1 (primary), per-class F1, accuracy
+- **Dataset:** 5,217 train / 1,485 dev / 1,827 test examples from 446 threads
+- **Class distribution:** support=925, deny=378, query=395, comment=3,519 (highly imbalanced)
 
 ---
 
-## 2. Implementation Plan
+## 2. Two-Stage Training Pipeline
 
-### Phase 0: Environment Setup
-- Install dependencies: `transformers`, `peft`, `trl`, `datasets`, `torch`
-- Get HuggingFace access to `meta-llama/Meta-Llama-3-8B` (accept license, `huggingface-cli login`)
-- Verify GPU access (A100 or L4 is sufficient for LoRA fine-tuning)
+### Stage 1: Structural Task Pre-Training
 
-### Phase 1: Data Pipeline
-- Flatten r/GriefSupport threads chronologically into token sequences
-- For each thread, precompute tree primitives for every comment pair:
-  - Tree distance (via LCA)
-  - Ancestor relation flag (is one an ancestor of the other?)
-  - Chronological order gap
-  - Direction type (parent→child, sibling, etc.)
-- Bucket large numeric features (T5-style log bucketing)
-- Build structural bias matrices from these primitives
-- Format data for HuggingFace `datasets`:
-  - Baseline 2: serialize topology into prompt text
-  - Baseline 3: flat text only
-  - Baseline 4: flat text + precomputed bias matrices as extra inputs
-- Create train/val/test splits
+**Purpose:** Teach the model tree topology before seeing the downstream task.
 
-### Phase 2: Baseline 3 — Vanilla LLaMA 3 Fine-Tune (start here)
-The simplest baseline. Gets the full pipeline working end-to-end.
+**Data source:** r/GriefSupport (87K submissions, 476K comments), sampled 10K threads with ≥3 comments.
 
-```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
-from peft import LoraConfig, get_peft_model
-from trl import SFTTrainer, SFTConfig
+**Tasks (7 of TreeTop's 12):**
 
-model_id = "meta-llama/Meta-Llama-3-8B"
-model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype="bfloat16", device_map="auto")
-tokenizer = AutoTokenizer.from_pretrained(model_id)
+| Task | Type | Question format |
+|---|---|---|
+| are_one_hop_neighbors | Pairwise | Are comments A and B directly connected? |
+| are_two_hop_neighbors | Pairwise | Are comments A and B exactly two hops apart? |
+| within_subtree | Pairwise | Is comment B in the subtree rooted at A? |
+| same_level | Pairwise | Are comments A and B at the same depth? |
+| num_children | Node | Does comment A have more than K direct replies? |
+| is_leaf | Node | Is comment A a leaf node (no replies)? |
+| node_level | Node | Is comment A at depth greater than K? |
 
-lora_config = LoraConfig(
-    r=16, lora_alpha=32,
-    target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
-    task_type="CAUSAL_LM",
-)
-model = get_peft_model(model, lora_config)
+**Framing:** 14-class classification (7 tasks × Yes/No). Each task gets its own output neurons so the model can learn task-specific decision boundaries through a single head.
 
-trainer = SFTTrainer(
-    model=model,
-    train_dataset=train_dataset,
-    eval_dataset=val_dataset,
-    args=SFTConfig(output_dir="./baseline3_output", ...),
-)
-trainer.train()
+**Data:** 35,000 examples (5,000 per task, balanced), split 90/10 → 31,500 train / 3,500 dev.
+
+### Stage 2: RumourEval Fine-Tuning
+
+**Transfer:** LoRA adapters + TopRoPE bias tables (Baseline 4 only) carry over from Stage 1. Classification head is re-initialized (14-class → 4-class).
+
+**Data:** RumourEval 2019 Task A with TreeTop-style serialization.
+
+---
+
+## 3. Implementation Details
+
+### Model Architecture
+
+- **Base model:** `meta-llama/Meta-Llama-3-8B` (7.5B parameters)
+- **Adaptation:** LoRA r=64, α=128, targeting q/k/v/o_proj (~54M trainable params, 0.72%)
+- **Classification:** `LlamaForSequenceClassification` — last non-pad token pooling through linear head
+- **Attention:** `attn_implementation="eager"` (required for TopRoPE 4D additive mask)
+- **Tokenizer:** LLaMA 3 tokenizer + 13 special tokens (including dedicated `<PAD>`)
+
+### TopRoPE Bias (Baseline 4 only)
+
+Adds learned structural bias to attention logits before softmax:
+
+```
+s_tj = (q̃_t · k̃_j) / √d_h + λ · b_thread(c(t), c(j)) + M_tj
 ```
 
-### Phase 3: Baseline 2 — TreeTop on LLaMA 3
-- Same pipeline as Phase 2, but prepend topology metadata to each comment in the prompt
-- E.g., `"[depth=3, parent=c5, siblings=2] Actually I think..."` before each comment
-- Same LoRA config, same training setup — only data formatting changes
+Where `b_thread` combines:
+- **Tree distance bias:** `β_T[bucket(dist_T(a,b))]` — 6 buckets
+- **Direction bias:** `β_dir[r(a,b)]` — 4 types (same/ancestor/descendant/unrelated)
+- **Order bias:** `β_Δ[bucket(|ord(a)-ord(b)|)]` — 8 buckets
+- **Gates:** `λ_tree`, `λ_order` — learned scalars controlling bias strength
 
-### Phase 4: Baseline 4 — TopRoPE (Our Method)
-The core contribution. Requires modifying the attention mechanism.
+Total TopRoPE parameters: 20 scalars (6 + 4 + 8 + 2 gates).
 
-**Step 1: Understand LLaMA 3 attention**
-- Read `transformers/models/llama/modeling_llama.py`, specifically `LlamaAttention`
-- Identify where `apply_rotary_pos_emb(q, k, cos, sin)` is called
-- Identify where `attn_weights = torch.matmul(query, key.transpose(-2, -1))` happens
+### Training Configuration
 
-**Step 2: Implement TopRoPE bias injection**
-- Create a `TopRoPEBias` module with learnable parameters:
-  - `b_thread`: bias table of shape `(num_heads, num_buckets, num_relation_types)`
-  - `lambda_gate`: per-layer, per-head scalar of shape `(num_layers, num_heads)`
-- In the attention forward pass, after Q·K^T and before softmax:
-  ```
-  attn_weights = Q_rope @ K_rope.T / sqrt(d_h)
-  attn_weights += lambda_gate[layer, head] * bias_matrix  # <-- TopRoPE injection
-  attn_weights += causal_mask
-  attn_weights = softmax(attn_weights)
-  ```
+**Stage 1:**
+- LR: 2e-5 (LoRA), 5e-4 (TopRoPE bias)
+- Warmup: 20%, max grad norm: 0.5
+- Batch: 8, grad accumulation: 2
+- Max length: 1024 tokens
+- Epochs: 10, patience: 3
 
-**Step 3: Subclass LlamaAttention**
-- Override the forward method to inject the bias
-- Register `TopRoPEBias` parameters so they're trainable alongside LoRA
-- Pass precomputed structural bias matrices through the model's forward call
+**Stage 2 / Single-stage baselines:**
+- LR: 1e-4 (LoRA)
+- Warmup: 10%, max grad norm: 1.0
+- Batch: 4, grad accumulation: 4
+- Max length: 2048 tokens
+- Epochs: 15, patience: 5
+- Loss: weighted cross-entropy (support=1.41, deny=3.45, query=3.30, comment=0.37)
 
-**Step 4: Train**
-- LoRA adapters train the base model capacity
-- TopRoPE bias tables + gating scalars train the topology awareness
-- Same optimizer/scheduler as Baseline 3 for fair comparison
+### Infrastructure
 
-### Phase 5: Baseline 1 — TreeTop + Gemini
-- Use Gemini fine-tuning API (or in-context learning, depending on original paper)
-- Format data with TreeTop serialization
-- Run evaluation on same test set
-
-### Phase 6: Evaluation & Analysis
-- Run all baselines on test set
-- Compute AUC-ROC, F1 overall and stratified by tree depth/branch type
-- Run early detection experiments (truncate threads at different timestamps)
-- Run ablations on TopRoPE components if time permits
-- Statistical significance tests (paired bootstrap or McNemar's)
+- **HPC:** Yale Bouchet cluster, H200 GPUs (141GB VRAM)
+- **Environment:** conda `toprope_hs` (PyTorch 2.11, Transformers 5.4, PEFT 0.18)
+- **Model cache:** `/home/hs855/project_pi_lm975/hs855/.cache/huggingface/`
 
 ---
 
-## 3. Where nanochat-master Helps and Doesn't
+## 4. Lessons Learned
+
+### What didn't work
+
+| Approach | Problem | Solution |
+|---|---|---|
+| Generative fine-tuning | Model generates `!!!!` garbage — 1 answer token = too sparse loss | Use classification head |
+| `pad_token = eos_token` | Confused last-token pooling, wild accuracy swings | Dedicated `<PAD>` token |
+| LoRA r=16 | Only 13.6M trainable params, underfits | Increase to r=64 (54M params) |
+| 2-class head for multi-task | Yes/No means different things per task, collapses to one class | 14-class head (task × answer) |
+| lr=1e-4 for Stage 1 | Training collapse after epoch 2-3 (loss spike) | Lower to 2e-5 with 20% warmup |
+
+### What worked
+
+- **Classification head** with dedicated `<PAD>` token — stable, no garbage outputs
+- **LoRA r=64** — enough capacity to adapt 8B model on small data
+- **TreeTop serialization** — consistent improvement over flat text
+- **14-class framing** for multi-task — each task gets own output neurons, enables multi-task learning
+- **H200 GPUs** — no OOM issues, fast enough for iterative experiments
+
+---
+
+## 5. Where nanochat-master Helps and Doesn't
 
 ### Useful as reference
 
 | What | Where in nanochat | Why useful |
 |---|---|---|
-| RoPE implementation | `nanochat/gpt.py` (rotation matrices, `apply_rotary_pos_emb`) | Understand the exact mechanics you're extending |
+| RoPE implementation | `nanochat/gpt.py` (rotation matrices, `apply_rotary_pos_emb`) | Understand the exact mechanics we're extending |
 | Attention forward pass | `nanochat/gpt.py` (`Attention` class) | See how Q/K rotation + attention scores work end-to-end |
 | Causal masking | `nanochat/gpt.py` | Reference for how masking is applied before softmax |
-| SFT on conversations | `scripts/chat_sft.py` | Loss masking on specific turns, conversation formatting |
-| Training loop structure | `scripts/base_train.py` | Clean example of LR scheduling, gradient accumulation, eval loops |
 
 ### Not applicable to our project
 
 | nanochat does | We need instead | Why |
 |---|---|---|
-| Trains from scratch (random init) | Fine-tune pretrained LLaMA 3 | We leverage existing language knowledge, not training a new LM |
-| Full parameter training | LoRA / PEFT | We can't afford full fine-tune of 8B params; also better for controlled experiments |
-| MuonAdamW optimizer | AdamW (standard for LoRA) | Muon is designed for from-scratch training; LoRA fine-tuning uses standard AdamW |
-| 8xH100 requirement | Single A100/L4 sufficient | LoRA + bfloat16 fits in ~20GB VRAM |
-| Flat sequential text input | Tree-structured thread input with structural bias matrices | Our data has topology; nanochat has no concept of this |
+| Trains from scratch (random init) | Fine-tune pretrained LLaMA 3 | We leverage existing language knowledge |
+| Full parameter training | LoRA (r=64) | Can't afford full fine-tune of 8B params |
+| Flat sequential text input | Tree-structured thread input with structural bias matrices | Our data has topology |
 | Custom tokenizer (BPE from scratch) | LLaMA 3 tokenizer (already trained) | We use the pretrained model's tokenizer |
-| Custom model architecture | HuggingFace LLaMA 3 with attention modification | We modify an existing architecture, not build a new one |
-
-### For Jingyi
-
-> nanochat is valuable as a **reference implementation** for understanding RoPE mechanics and clean training code. However, our project fine-tunes a pretrained LLM (not training from scratch), uses LoRA (not full parameter training), and requires tree-structured attention biases (not flat sequential input). We use HuggingFace `transformers` + `peft` as our primary framework, with nanochat as a reference for the attention/RoPE internals we're modifying.
