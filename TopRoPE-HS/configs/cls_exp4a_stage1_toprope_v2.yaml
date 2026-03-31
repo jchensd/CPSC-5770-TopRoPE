@@ -1,0 +1,25 @@
+# Exp 4a v2: Stage 1 — 14-class + TopRoPE, lower lr, more warmup
+experiment: cls_exp4a_stage1_toprope_v2
+mode: stage1_14cls
+model_name: meta-llama/Meta-Llama-3-8B
+data_dir: data/structural_tasks_full
+use_toprope: true
+
+num_order_buckets: 8
+num_tree_distance_buckets: 6
+num_direction_types: 4
+toprope_lr: 5.0e-4
+
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.05
+max_length: 1024
+batch_size: 8
+gradient_accumulation_steps: 2
+num_epochs: 10
+lr: 2.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.2
+max_grad_norm: 0.5
+patience: 3
+load_in_8bit: false

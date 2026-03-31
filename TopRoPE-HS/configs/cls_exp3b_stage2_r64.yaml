@@ -1,0 +1,26 @@
+# Exp 3b (cls, r64): Stage 2 — load Stage 1 checkpoint, LoRA r=64 + TopRoPE
+experiment: cls_exp3b_stage2_r64
+mode: stage2
+model_name: meta-llama/Meta-Llama-3-8B
+data_dir: data/processed_baseline2
+use_toprope: true
+stage1_dir: outputs/cls_14cls_seed42
+
+num_order_buckets: 8
+num_tree_distance_buckets: 6
+num_direction_types: 4
+toprope_lr: 1.0e-3
+
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.05
+max_length: 2048
+batch_size: 4
+gradient_accumulation_steps: 4
+num_epochs: 15
+lr: 1.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+patience: 5
+load_in_8bit: false

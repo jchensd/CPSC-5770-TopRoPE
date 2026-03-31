@@ -1,0 +1,20 @@
+# Exp 2 (cls, r64): Baseline 2 — TreeTop serialization, LoRA r=64
+experiment: cls_exp2_baseline2_r64
+mode: stage2
+model_name: meta-llama/Meta-Llama-3-8B
+data_dir: data/processed_baseline2
+use_toprope: false
+
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.05
+max_length: 2048
+batch_size: 4
+gradient_accumulation_steps: 4
+num_epochs: 15
+lr: 1.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+patience: 5
+load_in_8bit: false

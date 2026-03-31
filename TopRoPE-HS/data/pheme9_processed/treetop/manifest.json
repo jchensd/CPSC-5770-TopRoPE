@@ -1,0 +1,36 @@
+{
+  "task": "rumour_detection",
+  "label2id": {
+    "non-rumour": 0,
+    "rumour": 1
+  },
+  "id2label": {
+    "0": "non-rumour",
+    "1": "rumour"
+  },
+  "class_weights": {
+    "rumour": 1.6044142614601018,
+    "non-rumour": 0.7263643351268255
+  },
+  "class_weights_list": [
+    0.7263643351268255,
+    1.6044142614601018
+  ],
+  "split_counts": {
+    "train": 3780,
+    "dev": 810,
+    "test": 811
+  },
+  "train_label_distribution": {
+    "rumour": 1178,
+    "non-rumour": 2602
+  },
+  "events": {
+    "charliehebdo": 2079,
+    "ferguson": 835,
+    "gurlitt": 138,
+    "ottawashooting": 890,
+    "putinmissing": 238,
+    "sydneysiege": 1221
+  }
+}

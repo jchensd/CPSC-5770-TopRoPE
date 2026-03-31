@@ -1,0 +1,20 @@
+# Exp 3a v2: Stage 1 — 14-class, lower lr, more warmup
+experiment: cls_exp3a_14cls_v2
+mode: stage1_14cls
+model_name: meta-llama/Meta-Llama-3-8B
+data_dir: data/structural_tasks_full
+use_toprope: false
+
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.05
+max_length: 1024
+batch_size: 8
+gradient_accumulation_steps: 2
+num_epochs: 10
+lr: 2.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.2
+max_grad_norm: 0.5
+patience: 3
+load_in_8bit: false
