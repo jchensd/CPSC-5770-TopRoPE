@@ -1,0 +1,17 @@
+{
+  "config_name": "m0_l4_d256_h4_lr1e4",
+  "hidden_size": 256,
+  "num_layers": 4,
+  "num_heads": 4,
+  "intermediate_size": 1024,
+  "dropout": 0.1,
+  "learning_rate": 0.0001,
+  "batch_size": 2,
+  "grad_accum_steps": 8,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.06,
+  "label_smoothing": 0.0,
+  "max_grad_norm": 1.0,
+  "epochs": 8,
+  "patience": 2
+}

@@ -1,0 +1,65 @@
+# Python/runtime clutter
+__pycache__/
+*.py[cod]
+*.pyo
+*.tmp
+*.bak
+*~
+.DS_Store
+
+# Jupyter caches
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Experiment logs and W&B local/offline runs
+logs/
+notebooks/wandb/
+analysis/diagnostics_m2_m3_m4/
+analysis/wandb_export_toprope/
+wandb/
+
+# Local assistant/editor artifacts
+.codex
+.codex/
+**/.codex
+**/.codex/
+
+# Large datasets and model checkpoints should be documented or released
+# separately, not pushed to a normal code repository.
+data/raw/
+data/processed/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.h5
+*.hdf5
+*.keras
+
+# External baseline checkout metadata should not become an embedded repository.
+baselines/RumourEval2019/.git/
+baselines/RumourEval2019/Baseline_Results/
+
+# Keep directories if you intentionally add lightweight manifests later.
+!data/
+!data/processed/
+data/processed/*
+!data/processed/controversy_hessel_lee/
+data/processed/controversy_hessel_lee/**
+!data/processed/controversy_hessel_lee/controversy_dataset_manifest.json
+!data/processed/controversy_hessel_lee/fold_split_summary.json
+!data/processed/controversy_hessel_lee/thread_early_view_summary.json
+!data/processed/controversy_hessel_lee/window_sidecar_summary.json
+!data/processed/controversy_hessel_lee/window_sidecar_summary.csv
+!data/processed/controversy_hessel_lee/labeled_tree_join_summary.json
+!data/processed/controversy_hessel_lee/labeled_tree_join_summary.csv
+!data/processed/controversy_hessel_lee/fold00_inf_model_table.csv
+!data/processed/controversy_hessel_lee/models/
+!data/processed/controversy_hessel_lee/models/**/
+!data/processed/controversy_hessel_lee/models/**/*.json
+!data/processed/controversy_hessel_lee/models/**/*.jsonl
+
+# Re-assert cache exclusions after the result-file allowlist above.
+data/processed/**/.ipynb_checkpoints/
+data/processed/**/.ipynb_checkpoints/**

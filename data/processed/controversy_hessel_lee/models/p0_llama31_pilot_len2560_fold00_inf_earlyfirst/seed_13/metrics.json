@@ -1,0 +1,89 @@
+{
+  "variant": "p0",
+  "event": "controversy_hessel_lee",
+  "llama_model_id": "meta-llama/Llama-3.1-8B",
+  "seed": 13,
+  "best_epoch": 4,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_pilot_len2560_fold00_inf_earlyfirst/seed_13/best_trainable_state.pt",
+  "num_trainable_parameters": 6823936,
+  "seed_duration_seconds": 85837.26604700089,
+  "config": {
+    "model_max_length": 2560,
+    "batch_size": 1,
+    "grad_accum_steps": 16,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "label_smoothing": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 4,
+    "patience": 2,
+    "tokenizer_kind": "llama31_with_added_serializer_special_tokens"
+  },
+  "val": {
+    "accuracy": 0.8073333333333333,
+    "macro_f1": 0.8073332477036657,
+    "per_class_f1": {
+      "non_controversial": 0.8072048032021348,
+      "controversial": 0.8074616922051965
+    },
+    "confusion_matrix": [
+      [
+        1210,
+        290
+      ],
+      [
+        288,
+        1212
+      ]
+    ],
+    "loss": 0.44900337226528303
+  },
+  "epoch_logs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6676230626708859,
+      "val_loss": 0.4597779079047032,
+      "val_accuracy": 0.784,
+      "val_macro_f1": 0.78364219226552,
+      "val_per_class_f1": {
+        "non_controversial": 0.7748436414176512,
+        "controversial": 0.7924407431133889
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4692283845689146,
+      "val_loss": 0.447158600577226,
+      "val_accuracy": 0.7886666666666666,
+      "val_macro_f1": 0.7872360418118093,
+      "val_per_class_f1": {
+        "non_controversial": 0.7697893972403776,
+        "controversial": 0.8046826863832409
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3693217821621836,
+      "val_loss": 0.45213647423344083,
+      "val_accuracy": 0.7986666666666666,
+      "val_macro_f1": 0.7968460460769311,
+      "val_per_class_f1": {
+        "non_controversial": 0.7776141384388807,
+        "controversial": 0.8160779537149816
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2779496939405072,
+      "val_loss": 0.44900337226528303,
+      "val_accuracy": 0.8073333333333333,
+      "val_macro_f1": 0.8073332477036657,
+      "val_per_class_f1": {
+        "non_controversial": 0.8072048032021348,
+        "controversial": 0.8074616922051965
+      }
+    }
+  ],
+  "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_pilot_len2560_fold00_inf_earlyfirst/seed_13/val_predictions.jsonl"
+}

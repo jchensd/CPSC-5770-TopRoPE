@@ -1,0 +1,74 @@
+{
+  "variant": "m4_separate_gates_refined_full_toprope",
+  "event": "controversy_hessel_lee",
+  "fold_name": "fold00",
+  "window_name": "inf",
+  "comment_selection_tag": "earlyfirst",
+  "evaluation_split": "dev_only",
+  "model_max_length": 2560,
+  "num_completed_seeds": 1,
+  "completed_seeds": [
+    13
+  ],
+  "latest_seed": 13,
+  "best_epoch": 2,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m4_separate_gates_refined_pilot_len2560_fold00_inf_earlyfirst/seed_13/best_model.pt",
+  "num_trainable_parameters": 17064724,
+  "frozen_config": {
+    "config_name": "m0_l4_d256_h4_lr1e4",
+    "hidden_size": 256,
+    "num_layers": 4,
+    "num_heads": 4,
+    "intermediate_size": 1024,
+    "dropout": 0.1,
+    "learning_rate": 0.0001,
+    "batch_size": 2,
+    "grad_accum_steps": 8,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "label_smoothing": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 8,
+    "patience": 2
+  },
+  "dev_macro_f1": 0.6703405898687809,
+  "dev_accuracy": 0.6726666666666666,
+  "dev_per_class_precision": {
+    "non_controversial": 0.7075320512820513,
+    "controversial": 0.6478310502283106
+  },
+  "dev_per_class_recall": {
+    "non_controversial": 0.5886666666666667,
+    "controversial": 0.7566666666666667
+  },
+  "dev_per_class_f1": {
+    "non_controversial": 0.6426491994177584,
+    "controversial": 0.6980319803198032
+  },
+  "final_lambda_ord": 0.020460551604628563,
+  "final_lambda_tree": 0.020495247095823288,
+  "final_order_bias_table": [
+    0.005316117312759161,
+    -0.0012281297240406275,
+    -0.0017063982086256146,
+    0.001352369086816907,
+    0.00020599034905899316,
+    -0.00047487608389928937,
+    0.0022744869347661734,
+    0.01949491538107395
+  ],
+  "final_tree_distance_bias_table": [
+    0.0,
+    0.007667433936148882,
+    0.011362112127244473,
+    0.012270214967429638,
+    -0.009118540212512016,
+    -0.025223221629858017
+  ],
+  "final_direction_bias_table": [
+    0.0,
+    -0.004544301424175501,
+    0.005209470633417368,
+    0.007336600683629513
+  ]
+}

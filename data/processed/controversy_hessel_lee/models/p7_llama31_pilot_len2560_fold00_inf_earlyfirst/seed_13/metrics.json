@@ -1,0 +1,153 @@
+{
+  "variant": "p7",
+  "event": "controversy_hessel_lee",
+  "llama_model_id": "meta-llama/Llama-3.1-8B",
+  "seed": 13,
+  "best_epoch": 4,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p7_llama31_pilot_len2560_fold00_inf_earlyfirst/seed_13/best_trainable_state.pt",
+  "num_trainable_parameters": 6848531,
+  "seed_duration_seconds": 69241.86622548103,
+  "optimizer_groups": {
+    "higher_lr_num_params": 32787,
+    "lower_lr_num_params": 6815744,
+    "higher_lr": 0.0001,
+    "lower_lr": 3e-05
+  },
+  "config": {
+    "model_max_length": 2560,
+    "batch_size": 1,
+    "grad_accum_steps": 16,
+    "higher_lr": 0.0001,
+    "lower_lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "label_smoothing": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 4,
+    "patience": 2,
+    "tokenizer_kind": "llama31_with_added_serializer_special_tokens"
+  },
+  "val": {
+    "accuracy": 0.8063333333333333,
+    "macro_f1": 0.8063098968308499,
+    "per_class_f1": {
+      "non_controversial": 0.8084404879657106,
+      "controversial": 0.8041793056959892
+    },
+    "confusion_matrix": [
+      [
+        1226,
+        274
+      ],
+      [
+        307,
+        1193
+      ]
+    ],
+    "loss": 0.4248018535720597
+  },
+  "epoch_logs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6882187183865152,
+      "val_loss": 0.4815474916417152,
+      "val_accuracy": 0.7693333333333333,
+      "val_macro_f1": 0.7691608708550699,
+      "val_per_class_f1": {
+        "non_controversial": 0.7754704737183646,
+        "controversial": 0.7628512679917752
+      },
+      "structural_gate": 0.020107179880142212,
+      "beta_ord_norm": 0.007360805757343769,
+      "beta_dist_norm": 0.009826199151575565,
+      "beta_dir_norm": 0.005379163660109043,
+      "new_token_delta_norm": 0.2787822186946869,
+      "last_structural_grad_norm": 9.314946423152943,
+      "last_lora_grad_norm": 2.2208267188293696
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.48780778793106655,
+      "val_loss": 0.45001246835745407,
+      "val_accuracy": 0.787,
+      "val_macro_f1": 0.7859611744512449,
+      "val_per_class_f1": {
+        "non_controversial": 0.8008725459644749,
+        "controversial": 0.7710498029380151
+      },
+      "structural_gate": 0.020136263221502304,
+      "beta_ord_norm": 0.006986540276557207,
+      "beta_dist_norm": 0.015140150673687458,
+      "beta_dir_norm": 0.006070026662200689,
+      "new_token_delta_norm": 0.35915684700012207,
+      "last_structural_grad_norm": 7.88221325788808,
+      "last_lora_grad_norm": 2.0525770949335285
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3981462364928409,
+      "val_loss": 0.4350388197337937,
+      "val_accuracy": 0.8003333333333333,
+      "val_macro_f1": 0.7994329880165396,
+      "val_per_class_f1": {
+        "non_controversial": 0.7859949982136477,
+        "controversial": 0.8128709778194314
+      },
+      "structural_gate": 0.020139817148447037,
+      "beta_ord_norm": 0.008630444295704365,
+      "beta_dist_norm": 0.017507750540971756,
+      "beta_dir_norm": 0.005995223764330149,
+      "new_token_delta_norm": 0.3827894926071167,
+      "last_structural_grad_norm": 7.853380745495402,
+      "last_lora_grad_norm": 2.4366391802472633
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3515979903601387,
+      "val_loss": 0.4248018535720597,
+      "val_accuracy": 0.8063333333333333,
+      "val_macro_f1": 0.8063098968308499,
+      "val_per_class_f1": {
+        "non_controversial": 0.8084404879657106,
+        "controversial": 0.8041793056959892
+      },
+      "structural_gate": 0.02014022506773472,
+      "beta_ord_norm": 0.00871917512267828,
+      "beta_dist_norm": 0.017677366733551025,
+      "beta_dir_norm": 0.0063265967182815075,
+      "new_token_delta_norm": 0.38294440507888794,
+      "last_structural_grad_norm": 20.17690098222593,
+      "last_lora_grad_norm": 5.856460762023177
+    }
+  ],
+  "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p7_llama31_pilot_len2560_fold00_inf_earlyfirst/seed_13/val_predictions.jsonl",
+  "final_structural_gate": 0.02014022506773472,
+  "final_beta_ord": [
+    0.0023924827110022306,
+    -0.004136077128350735,
+    0.0015934216789901257,
+    -0.0034480819012969732,
+    -0.004260246176272631,
+    0.0022977469488978386,
+    -0.001826662220992148,
+    0.003463903209194541
+  ],
+  "final_beta_dist": [
+    0.0,
+    0.0122314328327775,
+    -0.005855833180248737,
+    -0.0003725243150256574,
+    -0.010380680672824383,
+    -0.004548982251435518
+  ],
+  "final_beta_dir": [
+    0.0,
+    0.0031559905037283897,
+    0.0007232276257127523,
+    -0.00543530099093914
+  ],
+  "final_beta_ord_norm": 0.00871917512267828,
+  "final_beta_dist_norm": 0.017677366733551025,
+  "final_beta_dir_norm": 0.0063265967182815075,
+  "final_new_token_delta_norm": 0.38294440507888794
+}

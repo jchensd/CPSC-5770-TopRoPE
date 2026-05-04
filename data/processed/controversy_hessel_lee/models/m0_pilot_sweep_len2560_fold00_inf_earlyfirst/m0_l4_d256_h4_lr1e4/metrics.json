@@ -1,0 +1,93 @@
+{
+  "config_name": "m0_l4_d256_h4_lr1e4",
+  "seed": 13,
+  "hidden_size": 256,
+  "num_layers": 4,
+  "num_heads": 4,
+  "intermediate_size": 1024,
+  "dropout": 0.1,
+  "learning_rate": 0.0001,
+  "best_epoch": 2,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m0_pilot_sweep_len2560_fold00_inf_earlyfirst/m0_l4_d256_h4_lr1e4/best_model.pt",
+  "num_trainable_parameters": 17064704,
+  "duration_seconds": 526.6741244792938,
+  "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m0_pilot_sweep_len2560_fold00_inf_earlyfirst/m0_l4_d256_h4_lr1e4/val_predictions.jsonl",
+  "val": {
+    "accuracy": 0.72,
+    "macro_f1": 0.72,
+    "per_class_precision": {
+      "non_controversial": 0.72,
+      "controversial": 0.72
+    },
+    "per_class_recall": {
+      "non_controversial": 0.72,
+      "controversial": 0.72
+    },
+    "per_class_f1": {
+      "non_controversial": 0.72,
+      "controversial": 0.72
+    },
+    "confusion_matrix": [
+      [
+        1080,
+        420
+      ],
+      [
+        420,
+        1080
+      ]
+    ],
+    "roc_auc": null,
+    "loss": 0.5683079370185733
+  },
+  "epoch_logs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.661247163489956,
+      "val_loss": 0.5855168091158072,
+      "val_accuracy": 0.6943333333333334,
+      "val_macro_f1": 0.6907033939990161,
+      "val_roc_auc": null,
+      "val_per_class_f1": {
+        "non_controversial": 0.6571962616822429,
+        "controversial": 0.7242105263157894
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4851973078247667,
+      "val_loss": 0.5683079370185733,
+      "val_accuracy": 0.72,
+      "val_macro_f1": 0.72,
+      "val_roc_auc": null,
+      "val_per_class_f1": {
+        "non_controversial": 0.72,
+        "controversial": 0.72
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.26635193966802495,
+      "val_loss": 0.8003680127104744,
+      "val_accuracy": 0.6956666666666667,
+      "val_macro_f1": 0.6947432650434231,
+      "val_roc_auc": null,
+      "val_per_class_f1": {
+        "non_controversial": 0.7115323854660348,
+        "controversial": 0.6779541446208114
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.11788717854764429,
+      "val_loss": 1.337061133995885,
+      "val_accuracy": 0.7086666666666667,
+      "val_macro_f1": 0.7084488455597271,
+      "val_roc_auc": null,
+      "val_per_class_f1": {
+        "non_controversial": 0.7164179104477612,
+        "controversial": 0.7004797806716929
+      }
+    }
+  ]
+}

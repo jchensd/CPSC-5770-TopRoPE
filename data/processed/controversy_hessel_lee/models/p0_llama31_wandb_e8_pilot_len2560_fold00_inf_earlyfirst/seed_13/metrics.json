@@ -1,0 +1,86 @@
+{
+  "variant": "p0",
+  "event": "controversy_hessel_lee",
+  "llama_model_id": "meta-llama/Llama-3.1-8B",
+  "seed": 13,
+  "status": "in_progress",
+  "last_completed_epoch": 4,
+  "best_epoch": 4,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_wandb_e8_pilot_len2560_fold00_inf_earlyfirst/seed_13/best_trainable_state.pt",
+  "latest_checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_wandb_e8_pilot_len2560_fold00_inf_earlyfirst/seed_13/latest_trainable_state.pt",
+  "num_trainable_parameters": 6823936,
+  "elapsed_seconds_so_far": 29491.685294151306,
+  "config": {
+    "model_max_length": 2560,
+    "batch_size": 1,
+    "grad_accum_steps": 16,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "label_smoothing": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 8,
+    "patience": 8,
+    "tokenizer_kind": "llama31_with_added_serializer_special_tokens"
+  },
+  "epoch_logs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7061525011850759,
+      "val_loss": 0.466177047978621,
+      "val_accuracy": 0.776,
+      "val_macro_f1": 0.7758070944599442,
+      "val_roc_auc": 0.8600137777777779,
+      "val_per_class_f1": {
+        "non_controversial": 0.7823834196891191,
+        "controversial": 0.7692307692307693
+      },
+      "mean_backbone_grad_norm": 31.828851768067256,
+      "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_wandb_e8_pilot_len2560_fold00_inf_earlyfirst/seed_13/val_predictions_by_epoch/val_predictions_epoch_01.jsonl"
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4998062902993391,
+      "val_loss": 0.478858264892071,
+      "val_accuracy": 0.7696666666666667,
+      "val_macro_f1": 0.765809682238873,
+      "val_roc_auc": 0.8742431111111112,
+      "val_per_class_f1": {
+        "non_controversial": 0.735755258126195,
+        "controversial": 0.795864106351551
+      },
+      "mean_backbone_grad_norm": 22.051065760930562,
+      "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_wandb_e8_pilot_len2560_fold00_inf_earlyfirst/seed_13/val_predictions_by_epoch/val_predictions_epoch_02.jsonl"
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.42476576757060425,
+      "val_loss": 0.4504387917318979,
+      "val_accuracy": 0.7936666666666666,
+      "val_macro_f1": 0.7926409073149521,
+      "val_roc_auc": 0.8871995555555555,
+      "val_per_class_f1": {
+        "non_controversial": 0.8072251635004671,
+        "controversial": 0.778056651129437
+      },
+      "mean_backbone_grad_norm": 18.494846192069062,
+      "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_wandb_e8_pilot_len2560_fold00_inf_earlyfirst/seed_13/val_predictions_by_epoch/val_predictions_epoch_03.jsonl"
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3334886905831275,
+      "val_loss": 0.4861162570092147,
+      "val_accuracy": 0.8056666666666666,
+      "val_macro_f1": 0.8048421246432845,
+      "val_roc_auc": 0.8907062222222222,
+      "val_per_class_f1": {
+        "non_controversial": 0.792156862745098,
+        "controversial": 0.8175273865414711
+      },
+      "mean_backbone_grad_norm": 17.277629530663877,
+      "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_wandb_e8_pilot_len2560_fold00_inf_earlyfirst/seed_13/val_predictions_by_epoch/val_predictions_epoch_04.jsonl"
+    }
+  ],
+  "best_val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_wandb_e8_pilot_len2560_fold00_inf_earlyfirst/seed_13/val_predictions.jsonl",
+  "epoch_val_predictions_dir": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_wandb_e8_pilot_len2560_fold00_inf_earlyfirst/seed_13/val_predictions_by_epoch"
+}

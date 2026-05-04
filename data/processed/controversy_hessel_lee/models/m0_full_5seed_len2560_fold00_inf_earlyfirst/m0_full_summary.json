@@ -1,0 +1,154 @@
+{
+  "variant": "m0",
+  "event": "controversy_hessel_lee",
+  "fold_name": "fold00",
+  "window_name": "inf",
+  "comment_selection_tag": "earlyfirst",
+  "model_max_length": 2560,
+  "num_completed_seeds": 5,
+  "completed_seeds": [
+    11,
+    13,
+    17,
+    19,
+    23
+  ],
+  "frozen_config": {
+    "config_name": "m0_l4_d256_h4_lr1e4",
+    "hidden_size": 256,
+    "num_layers": 4,
+    "num_heads": 4,
+    "intermediate_size": 1024,
+    "dropout": 0.1,
+    "learning_rate": 0.0001,
+    "batch_size": 2,
+    "grad_accum_steps": 8,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "label_smoothing": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 8,
+    "patience": 2
+  },
+  "val_macro_f1_summary": {
+    "mean": 0.7113069348813256,
+    "std": 0.006946561647160677,
+    "min": 0.7042478609651521,
+    "max": 0.7196596581581206
+  },
+  "val_accuracy_summary": {
+    "mean": 0.7122,
+    "std": 0.006335964365780821,
+    "min": 0.7043333333333334,
+    "max": 0.7196666666666667
+  },
+  "test_macro_f1_summary": {
+    "mean": 0.6975276445000144,
+    "std": 0.009056578291903932,
+    "min": 0.6842872500996754,
+    "max": 0.7086095541392778
+  },
+  "test_accuracy_summary": {
+    "mean": 0.6984666666666667,
+    "std": 0.008761024800533077,
+    "min": 0.6846666666666666,
+    "max": 0.7086666666666667
+  },
+  "seed_duration_seconds_summary": {
+    "mean": 1204.598875284195,
+    "std": 229.18730650963872,
+    "min": 1047.5974950790405,
+    "max": 1559.1585454940796
+  },
+  "seed_results": [
+    {
+      "seed": 11,
+      "best_epoch": 3,
+      "val_macro_f1": 0.7093301036678186,
+      "val_accuracy": 0.7093333333333334,
+      "test_macro_f1": 0.6982823430493087,
+      "test_accuracy": 0.6983333333333334,
+      "seed_duration_seconds": 1315.2333853244781,
+      "num_trainable_parameters": 17064704
+    },
+    {
+      "seed": 13,
+      "best_epoch": 4,
+      "val_macro_f1": 0.7042478609651521,
+      "val_accuracy": 0.7043333333333334,
+      "test_macro_f1": 0.6842872500996754,
+      "test_accuracy": 0.6846666666666666,
+      "seed_duration_seconds": 1559.1585454940796,
+      "num_trainable_parameters": 17064704
+    },
+    {
+      "seed": 17,
+      "best_epoch": 2,
+      "val_macro_f1": 0.705762987012987,
+      "val_accuracy": 0.71,
+      "test_macro_f1": 0.6944602672165782,
+      "test_accuracy": 0.6986666666666667,
+      "seed_duration_seconds": 1053.1384687423706,
+      "num_trainable_parameters": 17064704
+    },
+    {
+      "seed": 19,
+      "best_epoch": 2,
+      "val_macro_f1": 0.7196596581581206,
+      "val_accuracy": 0.7196666666666667,
+      "test_macro_f1": 0.701998807995232,
+      "test_accuracy": 0.702,
+      "seed_duration_seconds": 1047.8664817810059,
+      "num_trainable_parameters": 17064704
+    },
+    {
+      "seed": 23,
+      "best_epoch": 2,
+      "val_macro_f1": 0.7175340646025494,
+      "val_accuracy": 0.7176666666666667,
+      "test_macro_f1": 0.7086095541392778,
+      "test_accuracy": 0.7086666666666667,
+      "seed_duration_seconds": 1047.5974950790405,
+      "num_trainable_parameters": 17064704
+    }
+  ],
+  "val_per_class_f1_summary": {
+    "non_controversial": {
+      "mean": 0.7186736453846381,
+      "std": 0.015944867982481948,
+      "min": 0.6992200746015598,
+      "max": 0.7410714285714286
+    },
+    "controversial": {
+      "mean": 0.703940224378013,
+      "std": 0.01904629764570858,
+      "min": 0.6704545454545454,
+      "max": 0.7182579564489112
+    }
+  },
+  "test_per_class_f1_summary": {
+    "non_controversial": {
+      "mean": 0.7026593296471633,
+      "std": 0.021175018698892736,
+      "min": 0.6733425414364641,
+      "max": 0.730310262529833
+    },
+    "controversial": {
+      "mean": 0.6923959593528656,
+      "std": 0.019196918890191716,
+      "min": 0.6586102719033233,
+      "max": 0.7045300878972279
+    }
+  },
+  "representative_seed": 13,
+  "representative_seed_val_macro_f1": 0.7042478609651521,
+  "representative_seed_test_macro_f1": 0.6842872500996754,
+  "representative_seed_val_per_class_f1": {
+    "non_controversial": 0.6992200746015598,
+    "controversial": 0.7092756473287446
+  },
+  "representative_seed_test_per_class_f1": {
+    "non_controversial": 0.6733425414364641,
+    "controversial": 0.6952319587628867
+  }
+}

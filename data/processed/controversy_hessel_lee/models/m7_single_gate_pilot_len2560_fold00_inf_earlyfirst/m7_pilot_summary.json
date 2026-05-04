@@ -1,0 +1,73 @@
+{
+  "variant": "m7_single_gate_full_toprope",
+  "event": "controversy_hessel_lee",
+  "fold_name": "fold00",
+  "window_name": "inf",
+  "comment_selection_tag": "earlyfirst",
+  "evaluation_split": "dev_only",
+  "model_max_length": 2560,
+  "num_completed_seeds": 1,
+  "completed_seeds": [
+    13
+  ],
+  "latest_seed": 13,
+  "best_epoch": 2,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m7_single_gate_pilot_len2560_fold00_inf_earlyfirst/seed_13/best_model.pt",
+  "num_trainable_parameters": 17064723,
+  "frozen_config": {
+    "config_name": "m0_l4_d256_h4_lr1e4",
+    "hidden_size": 256,
+    "num_layers": 4,
+    "num_heads": 4,
+    "intermediate_size": 1024,
+    "dropout": 0.1,
+    "learning_rate": 0.0001,
+    "batch_size": 2,
+    "grad_accum_steps": 8,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "label_smoothing": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 8,
+    "patience": 2
+  },
+  "dev_macro_f1": 0.701768146744032,
+  "dev_accuracy": 0.7056666666666667,
+  "dev_per_class_precision": {
+    "non_controversial": 0.6673901247965274,
+    "controversial": 0.766637856525497
+  },
+  "dev_per_class_recall": {
+    "non_controversial": 0.82,
+    "controversial": 0.5913333333333334
+  },
+  "dev_per_class_f1": {
+    "non_controversial": 0.7358659886329643,
+    "controversial": 0.6676703048550997
+  },
+  "final_structural_gate": 1.012366533279419,
+  "final_order_bias_table": [
+    0.00405906280502677,
+    -0.0011706043733283877,
+    -0.0008022243855521083,
+    0.0025000066962093115,
+    0.010662850923836231,
+    0.009666245430707932,
+    -0.009791928343474865,
+    -0.004414123948663473
+  ],
+  "final_tree_distance_bias_table": [
+    -0.0017188782803714275,
+    0.010996769182384014,
+    -0.011785889975726604,
+    -0.006116614211350679,
+    0.006485285237431526,
+    0.012280021794140339
+  ],
+  "final_direction_bias_table": [
+    -0.0017188782803714275,
+    -0.0019026013324037194,
+    0.008029445074498653,
+    0.0016031040577217937
+  ]
+}

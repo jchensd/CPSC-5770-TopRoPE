@@ -1,0 +1,30 @@
+{
+  "dataset_name": "controversy_hessel_lee",
+  "source_zip_sha256": "aa4e8b57246aa3d89845e0aace5ae103ab553b50102d5b40a265a704e43b391c",
+  "posts_from_paper_combined_jsonl": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/posts_from_paper_combined.jsonl",
+  "expanded_split_metadata_csv": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/posts_from_paper_metadata_expanded.csv",
+  "expanded_split_metadata_parquet": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/posts_from_paper_metadata_expanded.parquet",
+  "labeled_tree_raw_jsonl": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/labeled_15_comment_threads_raw.jsonl",
+  "flat_thread_jsonl": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/labeled_15_comment_threads_flat.jsonl",
+  "flat_thread_metadata_csv": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/labeled_15_comment_threads_flat_metadata.csv",
+  "flat_thread_metadata_parquet": "/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/labeled_15_comment_threads_flat_metadata.parquet",
+  "code_3_handling": "preserved_and_flagged_not_yet_mapped_to_train_dev_test",
+  "num_flattened_threads": 15033,
+  "label_distribution": {
+    "controversial": 7515,
+    "non_controversial": 7518
+  },
+  "subreddit_distribution": {
+    "AskMen": 3305,
+    "AskWomen": 2969,
+    "Fitness": 3934,
+    "LifeProTips": 1573,
+    "personalfinance": 1004,
+    "relationships": 2248
+  },
+  "mean_flattened_comment_nodes": 135.77070445020954,
+  "median_flattened_comment_nodes": 75.0,
+  "max_flattened_comment_nodes": 4199,
+  "mean_max_depth": 8.86350029934145,
+  "rows_with_split_code_3": 44
+}

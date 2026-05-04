@@ -1,0 +1,27 @@
+{
+  "variant": "p0",
+  "event": "controversy_hessel_lee",
+  "llama_model_id": "meta-llama/Llama-3.1-8B",
+  "evaluation_split": "val_only",
+  "model_max_length": 2560,
+  "num_completed_seeds": 1,
+  "completed_seeds": [
+    13
+  ],
+  "latest_seed": 13,
+  "best_seed": 13,
+  "best_epoch": 4,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/p0_llama31_pilot_len2560_fold00_inf_earlyfirst/seed_13/best_trainable_state.pt",
+  "num_trainable_parameters": 6823936,
+  "mean_val_accuracy": 0.8073333333333333,
+  "mean_val_macro_f1": 0.8073332477036657,
+  "best_val_accuracy": 0.8073333333333333,
+  "best_val_macro_f1": 0.8073332477036657,
+  "best_val_per_class_f1": {
+    "non_controversial": 0.8072048032021348,
+    "controversial": 0.8074616922051965
+  },
+  "val_macro_f1_by_seed": {
+    "13": 0.8073332477036657
+  }
+}

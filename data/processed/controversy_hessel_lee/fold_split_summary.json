@@ -1,0 +1,392 @@
+{
+  "fold_00": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_01": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_02": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_03": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_04": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_05": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_06": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_07": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_08": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_09": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_10": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_11": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_12": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_13": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  },
+  "fold_14": {
+    "split_counts": {
+      "excluded": 3,
+      "test": 3000,
+      "train": 9030,
+      "val": 3000
+    },
+    "label_counts": {
+      "excluded": {
+        "controversial": 0,
+        "non_controversial": 3
+      },
+      "test": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      },
+      "train": {
+        "controversial": 4515,
+        "non_controversial": 4515
+      },
+      "val": {
+        "controversial": 1500,
+        "non_controversial": 1500
+      }
+    }
+  }
+}

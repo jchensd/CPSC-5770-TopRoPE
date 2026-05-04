@@ -1,0 +1,38 @@
+[
+  {
+    "source_file": "AskMen.jsonlist-15_comments",
+    "source_subreddit": "AskMen",
+    "file_total_rows": 27877,
+    "file_matched_rows": 3305
+  },
+  {
+    "source_file": "AskWomen.jsonlist-15_comments",
+    "source_subreddit": "AskWomen",
+    "file_total_rows": 29290,
+    "file_matched_rows": 2969
+  },
+  {
+    "source_file": "Fitness.jsonlist-15_comments",
+    "source_subreddit": "Fitness",
+    "file_total_rows": 45377,
+    "file_matched_rows": 3934
+  },
+  {
+    "source_file": "LifeProTips.jsonlist-15_comments",
+    "source_subreddit": "LifeProTips",
+    "file_total_rows": 10596,
+    "file_matched_rows": 1573
+  },
+  {
+    "source_file": "personalfinance.jsonlist-15_comments",
+    "source_subreddit": "personalfinance",
+    "file_total_rows": 12735,
+    "file_matched_rows": 1004
+  },
+  {
+    "source_file": "relationships.jsonlist-15_comments",
+    "source_subreddit": "relationships",
+    "file_total_rows": 36510,
+    "file_matched_rows": 2248
+  }
+]

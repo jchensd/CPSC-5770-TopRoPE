@@ -1,0 +1,81 @@
+{
+  "config_name": "m0_l4_d256_h4_lr2e4",
+  "seed": 13,
+  "hidden_size": 256,
+  "num_layers": 4,
+  "num_heads": 4,
+  "intermediate_size": 1024,
+  "dropout": 0.1,
+  "learning_rate": 0.0002,
+  "best_epoch": 1,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m0_pilot_sweep_len2560_fold00_inf_earlyfirst/m0_l4_d256_h4_lr2e4/best_model.pt",
+  "num_trainable_parameters": 17064704,
+  "duration_seconds": 401.4023275375366,
+  "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m0_pilot_sweep_len2560_fold00_inf_earlyfirst/m0_l4_d256_h4_lr2e4/val_predictions.jsonl",
+  "val": {
+    "accuracy": 0.7013333333333334,
+    "macro_f1": 0.701294966331231,
+    "per_class_precision": {
+      "non_controversial": 0.696870925684485,
+      "controversial": 0.7060027285129604
+    },
+    "per_class_recall": {
+      "non_controversial": 0.7126666666666667,
+      "controversial": 0.69
+    },
+    "per_class_f1": {
+      "non_controversial": 0.7046802900461437,
+      "controversial": 0.6979096426163183
+    },
+    "confusion_matrix": [
+      [
+        1069,
+        431
+      ],
+      [
+        465,
+        1035
+      ]
+    ],
+    "roc_auc": null,
+    "loss": 0.5800858235657215
+  },
+  "epoch_logs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6692613819409843,
+      "val_loss": 0.5800858235657215,
+      "val_accuracy": 0.7013333333333334,
+      "val_macro_f1": 0.701294966331231,
+      "val_roc_auc": null,
+      "val_per_class_f1": {
+        "non_controversial": 0.7046802900461437,
+        "controversial": 0.6979096426163183
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5096825990904276,
+      "val_loss": 0.668470892260472,
+      "val_accuracy": 0.6773333333333333,
+      "val_macro_f1": 0.6633221478377491,
+      "val_roc_auc": null,
+      "val_per_class_f1": {
+        "non_controversial": 0.7320044296788483,
+        "controversial": 0.59463986599665
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3153954570139382,
+      "val_loss": 0.8729823781363666,
+      "val_accuracy": 0.678,
+      "val_macro_f1": 0.674007534048102,
+      "val_roc_auc": null,
+      "val_per_class_f1": {
+        "non_controversial": 0.7100840336134454,
+        "controversial": 0.6379310344827587
+      }
+    }
+  ]
+}

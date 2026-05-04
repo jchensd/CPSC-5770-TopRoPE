@@ -1,0 +1,73 @@
+{
+  "variant": "m7_single_gate_fixed_lennorm_rerun_full_toprope",
+  "event": "controversy_hessel_lee",
+  "fold_name": "fold00",
+  "window_name": "inf",
+  "comment_selection_tag": "earlyfirst",
+  "evaluation_split": "dev_only",
+  "model_max_length": 2560,
+  "num_completed_seeds": 1,
+  "completed_seeds": [
+    13
+  ],
+  "latest_seed": 13,
+  "best_epoch": 2,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m7_single_gate_fixed_lennorm_rerun_pilot_len2560_fold00_inf_earlyfirst/seed_13/best_model.pt",
+  "num_trainable_parameters": 17064723,
+  "frozen_config": {
+    "config_name": "m0_l4_d256_h4_lr1e4",
+    "hidden_size": 256,
+    "num_layers": 4,
+    "num_heads": 4,
+    "intermediate_size": 1024,
+    "dropout": 0.1,
+    "learning_rate": 0.0001,
+    "batch_size": 2,
+    "grad_accum_steps": 8,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "label_smoothing": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 8,
+    "patience": 2
+  },
+  "dev_macro_f1": 0.6703405898687809,
+  "dev_accuracy": 0.6726666666666666,
+  "dev_per_class_precision": {
+    "non_controversial": 0.7075320512820513,
+    "controversial": 0.6478310502283106
+  },
+  "dev_per_class_recall": {
+    "non_controversial": 0.5886666666666667,
+    "controversial": 0.7566666666666667
+  },
+  "dev_per_class_f1": {
+    "non_controversial": 0.6426491994177584,
+    "controversial": 0.6980319803198032
+  },
+  "final_structural_gate": 0.02075854502618313,
+  "final_order_bias_table": [
+    0.005320600233972073,
+    -0.0012273963075131178,
+    -0.0017103690188378096,
+    0.0013593053445219994,
+    0.00020868706633336842,
+    -0.00047253596130758524,
+    0.002281585708260536,
+    0.019546542316675186
+  ],
+  "final_tree_distance_bias_table": [
+    0.0,
+    0.007687488105148077,
+    0.011385248973965645,
+    0.012300734408199787,
+    -0.009133905172348022,
+    -0.02526705712080002
+  ],
+  "final_direction_bias_table": [
+    0.0,
+    -0.004557845648378134,
+    0.0052243685349822044,
+    0.007352935615926981
+  ]
+}
