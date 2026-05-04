@@ -1,0 +1,136 @@
+{
+  "seed": 23,
+  "best_epoch": 2,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m0_full_5seed_len2560_fold00_inf_earlyfirst/seed_23/best_model.pt",
+  "num_trainable_parameters": 17064704,
+  "seed_duration_seconds": 1047.5974950790405,
+  "frozen_config": {
+    "config_name": "m0_l4_d256_h4_lr1e4",
+    "hidden_size": 256,
+    "num_layers": 4,
+    "num_heads": 4,
+    "intermediate_size": 1024,
+    "dropout": 0.1,
+    "learning_rate": 0.0001,
+    "batch_size": 2,
+    "grad_accum_steps": 8,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "label_smoothing": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 8,
+    "patience": 2
+  },
+  "val": {
+    "accuracy": 0.7176666666666667,
+    "macro_f1": 0.7175340646025494,
+    "per_class_precision": {
+      "non_controversial": 0.708626198083067,
+      "controversial": 0.7275261324041812
+    },
+    "per_class_recall": {
+      "non_controversial": 0.7393333333333333,
+      "controversial": 0.696
+    },
+    "per_class_f1": {
+      "non_controversial": 0.7236541598694942,
+      "controversial": 0.7114139693356046
+    },
+    "confusion_matrix": [
+      [
+        1109,
+        391
+      ],
+      [
+        456,
+        1044
+      ]
+    ],
+    "roc_auc": 0.7928453333333333,
+    "loss": 0.5856677918893596
+  },
+  "test": {
+    "accuracy": 0.7086666666666667,
+    "macro_f1": 0.7086095541392778,
+    "per_class_precision": {
+      "non_controversial": 0.7029831387808041,
+      "controversial": 0.7146776406035665
+    },
+    "per_class_recall": {
+      "non_controversial": 0.7226666666666667,
+      "controversial": 0.6946666666666667
+    },
+    "per_class_f1": {
+      "non_controversial": 0.7126890203813279,
+      "controversial": 0.7045300878972279
+    },
+    "confusion_matrix": [
+      [
+        1084,
+        416
+      ],
+      [
+        458,
+        1042
+      ]
+    ],
+    "roc_auc": 0.78412,
+    "loss": 0.5940650129467249
+  },
+  "epoch_logs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6572164557535916,
+      "val_loss": 0.5688595698028803,
+      "val_accuracy": 0.701,
+      "val_macro_f1": 0.7009991694421374,
+      "val_roc_auc": 0.777096888888889,
+      "val_per_class_f1": {
+        "non_controversial": 0.7005008347245408,
+        "controversial": 0.7014975041597338
+      },
+      "mean_backbone_grad_norm": 6.689393941246086
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.48552043932641664,
+      "val_loss": 0.5856677918893596,
+      "val_accuracy": 0.7176666666666667,
+      "val_macro_f1": 0.7175340646025494,
+      "val_roc_auc": 0.7928453333333333,
+      "val_per_class_f1": {
+        "non_controversial": 0.7236541598694942,
+        "controversial": 0.7114139693356046
+      },
+      "mean_backbone_grad_norm": 9.04389230882739
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.27188908612321555,
+      "val_loss": 0.7751021220770975,
+      "val_accuracy": 0.6946666666666667,
+      "val_macro_f1": 0.6924269883453557,
+      "val_roc_auc": 0.773572,
+      "val_per_class_f1": {
+        "non_controversial": 0.6661807580174927,
+        "controversial": 0.7186732186732187
+      },
+      "mean_backbone_grad_norm": 13.626379215650841
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.12504789800057498,
+      "val_loss": 1.4692048051968838,
+      "val_accuracy": 0.7,
+      "val_macro_f1": 0.6993452407465146,
+      "val_roc_auc": 0.7677642222222223,
+      "val_per_class_f1": {
+        "non_controversial": 0.713375796178344,
+        "controversial": 0.6853146853146852
+      },
+      "mean_backbone_grad_norm": 15.530919178314406
+    }
+  ],
+  "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m0_full_5seed_len2560_fold00_inf_earlyfirst/seed_23/val_predictions.jsonl",
+  "test_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m0_full_5seed_len2560_fold00_inf_earlyfirst/seed_23/test_predictions.jsonl"
+}

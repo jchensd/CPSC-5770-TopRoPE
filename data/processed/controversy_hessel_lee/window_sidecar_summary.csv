@@ -1,0 +1,9 @@
+window_name,window_hours,num_threads,mean_visible_posts,median_visible_posts,max_visible_posts,mean_visible_comments,median_visible_comments,max_visible_comments,mean_max_visible_depth,threads_with_root_only,mean_excluded_missing_timestamp_comments,sidecar_jsonl
+0h,0.0,15033,1.0,1.0,1,0.0,0.0,0,0.0,15033,0.0,/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/window_sidecars/visible_posts_0h.jsonl
+1h,1.0,15033,11.425530499567618,9.0,200,10.425530499567618,8.0,199,2.6060666533626025,868,0.0,/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/window_sidecars/visible_posts_1h.jsonl
+2h,2.0,15033,20.96713896095257,16.0,448,19.96713896095257,15.0,447,3.7026541608461385,279,0.0,/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/window_sidecars/visible_posts_2h.jsonl
+4h,4.0,15033,40.979578261158785,28.0,1041,39.979578261158785,27.0,1040,5.059868289762522,54,0.0,/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/window_sidecars/visible_posts_4h.jsonl
+6h,6.0,15033,59.659948114148875,38.0,1525,58.659948114148875,37.0,1524,5.936672653495643,21,0.0,/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/window_sidecars/visible_posts_6h.jsonl
+12h,12.0,15033,96.95263753076564,57.0,2234,95.95263753076564,56.0,2233,7.253708507949178,4,0.0,/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/window_sidecars/visible_posts_12h.jsonl
+24h,24.0,15033,125.37470897359144,71.0,2729,124.37470897359144,70.0,2728,8.181800039912194,0,0.0,/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/window_sidecars/visible_posts_24h.jsonl
+inf,,15033,136.77070445020954,76.0,4200,135.77070445020954,75.0,4199,8.86350029934145,0,0.0,/gpfs/radev/project/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/window_sidecars/visible_posts_inf.jsonl

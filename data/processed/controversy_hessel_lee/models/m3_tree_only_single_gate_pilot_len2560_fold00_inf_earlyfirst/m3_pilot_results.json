@@ -1,0 +1,235 @@
+[
+  {
+    "variant": "m3",
+    "event": "controversy_hessel_lee",
+    "seed": 13,
+    "best_epoch": 2,
+    "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m3_tree_only_single_gate_pilot_len2560_fold00_inf_earlyfirst/seed_13/best_model.pt",
+    "num_trainable_parameters": 17064715,
+    "seed_duration_seconds": 24620.007389307022,
+    "frozen_config": {
+      "config_name": "m0_l4_d256_h4_lr1e4",
+      "hidden_size": 256,
+      "num_layers": 4,
+      "num_heads": 4,
+      "intermediate_size": 1024,
+      "dropout": 0.1,
+      "learning_rate": 0.0001,
+      "batch_size": 2,
+      "grad_accum_steps": 8,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.06,
+      "label_smoothing": 0.0,
+      "max_grad_norm": 1.0,
+      "epochs": 8,
+      "patience": 2
+    },
+    "dev": {
+      "accuracy": 0.7086666666666667,
+      "macro_f1": 0.7054811507936509,
+      "per_class_precision": {
+        "non_controversial": 0.6727373068432672,
+        "controversial": 0.7634680134680135
+      },
+      "per_class_recall": {
+        "non_controversial": 0.8126666666666666,
+        "controversial": 0.6046666666666667
+      },
+      "per_class_f1": {
+        "non_controversial": 0.7361111111111112,
+        "controversial": 0.6748511904761906
+      },
+      "confusion_matrix": [
+        [
+          1219,
+          281
+        ],
+        [
+          593,
+          907
+        ]
+      ],
+      "loss": 0.5748025267273188
+    },
+    "epoch_logs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6635692107345773,
+        "val_loss": 0.6120948925713698,
+        "val_accuracy": 0.6623333333333333,
+        "val_macro_f1": 0.645754609707023,
+        "val_per_class_f1": {
+          "non_controversial": 0.5691195236069757,
+          "controversial": 0.7223896958070704
+        },
+        "structural_gate": 1.0001462697982788,
+        "mean_structural_grad_norm": 0.0448985276188956,
+        "mean_backbone_grad_norm": 6.412562663320773,
+        "order_bias_table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tree_distance_bias_table": [
+          -0.0025457823649048805,
+          0.001612163265235722,
+          -0.004029569216072559,
+          -0.0013862996129319072,
+          0.002880354877561331,
+          0.00759935425594449
+        ],
+        "direction_bias_table": [
+          -0.0025457823649048805,
+          -0.00381759786978364,
+          0.00304493959993124,
+          0.003303139004856348
+        ]
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.48946701798996456,
+        "val_loss": 0.5748025267273188,
+        "val_accuracy": 0.7086666666666667,
+        "val_macro_f1": 0.7054811507936509,
+        "val_per_class_f1": {
+          "non_controversial": 0.7361111111111112,
+          "controversial": 0.6748511904761906
+        },
+        "structural_gate": 1.0088235139846802,
+        "mean_structural_grad_norm": 0.09969490863742485,
+        "mean_backbone_grad_norm": 8.505590717571959,
+        "order_bias_table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tree_distance_bias_table": [
+          -0.0016854377463459969,
+          0.010303018614649773,
+          -0.011156258173286915,
+          -0.005725963972508907,
+          0.006653277203440666,
+          0.0125748161226511
+        ],
+        "direction_bias_table": [
+          -0.0016854377463459969,
+          -0.0023952783085405827,
+          0.00801046658307314,
+          0.0022043525241315365
+        ]
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2602528807016632,
+        "val_loss": 0.8680186718031764,
+        "val_accuracy": 0.6843333333333333,
+        "val_macro_f1": 0.6822829640930543,
+        "val_per_class_f1": {
+          "non_controversial": 0.656759695541863,
+          "controversial": 0.7078062326442456
+        },
+        "structural_gate": 1.013260841369629,
+        "mean_structural_grad_norm": 0.16948900177698337,
+        "mean_backbone_grad_norm": 13.518528362362897,
+        "order_bias_table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tree_distance_bias_table": [
+          -0.002238189335912466,
+          0.01454942673444748,
+          -0.014241806231439114,
+          -0.005617884453386068,
+          0.007606057450175285,
+          0.014341818168759346
+        ],
+        "direction_bias_table": [
+          -0.002238189335912466,
+          0.00018749274022411555,
+          0.010207822546362877,
+          0.0016623532865196466
+        ]
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.12561124489869063,
+        "val_loss": 1.4492446902269343,
+        "val_accuracy": 0.695,
+        "val_macro_f1": 0.694119028816216,
+        "val_per_class_f1": {
+          "non_controversial": 0.7105346409364125,
+          "controversial": 0.6777034166960196
+        },
+        "structural_gate": 1.0154533386230469,
+        "mean_structural_grad_norm": 0.2096183091546485,
+        "mean_backbone_grad_norm": 16.424948231970337,
+        "order_bias_table": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tree_distance_bias_table": [
+          -0.0030284030362963676,
+          0.016294481232762337,
+          -0.015766870230436325,
+          -0.006893188692629337,
+          0.00891824346035719,
+          0.015401408076286316
+        ],
+        "direction_bias_table": [
+          -0.0030284030362963676,
+          0.0007278700359165668,
+          0.010501261800527573,
+          0.002023144857957959
+        ]
+      }
+    ],
+    "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m3_tree_only_single_gate_pilot_len2560_fold00_inf_earlyfirst/seed_13/val_predictions.jsonl",
+    "final_structural_gate": 1.0088235139846802,
+    "final_order_bias_table": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "final_tree_distance_bias_table": [
+      -0.0016854377463459969,
+      0.010303018614649773,
+      -0.011156258173286915,
+      -0.005725963972508907,
+      0.006653277203440666,
+      0.0125748161226511
+    ],
+    "final_direction_bias_table": [
+      -0.0016854377463459969,
+      -0.0023952783085405827,
+      0.00801046658307314,
+      0.0022043525241315365
+    ]
+  }
+]

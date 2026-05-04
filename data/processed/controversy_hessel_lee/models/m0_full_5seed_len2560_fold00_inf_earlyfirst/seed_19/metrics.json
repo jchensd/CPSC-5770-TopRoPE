@@ -1,0 +1,136 @@
+{
+  "seed": 19,
+  "best_epoch": 2,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m0_full_5seed_len2560_fold00_inf_earlyfirst/seed_19/best_model.pt",
+  "num_trainable_parameters": 17064704,
+  "seed_duration_seconds": 1047.8664817810059,
+  "frozen_config": {
+    "config_name": "m0_l4_d256_h4_lr1e4",
+    "hidden_size": 256,
+    "num_layers": 4,
+    "num_heads": 4,
+    "intermediate_size": 1024,
+    "dropout": 0.1,
+    "learning_rate": 0.0001,
+    "batch_size": 2,
+    "grad_accum_steps": 8,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "label_smoothing": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 8,
+    "patience": 2
+  },
+  "val": {
+    "accuracy": 0.7196666666666667,
+    "macro_f1": 0.7196596581581206,
+    "per_class_precision": {
+      "non_controversial": 0.7174917491749175,
+      "controversial": 0.7218855218855219
+    },
+    "per_class_recall": {
+      "non_controversial": 0.7246666666666667,
+      "controversial": 0.7146666666666667
+    },
+    "per_class_f1": {
+      "non_controversial": 0.72106135986733,
+      "controversial": 0.7182579564489112
+    },
+    "confusion_matrix": [
+      [
+        1087,
+        413
+      ],
+      [
+        428,
+        1072
+      ]
+    ],
+    "roc_auc": 0.7857000000000001,
+    "loss": 0.5779409768041224
+  },
+  "test": {
+    "accuracy": 0.702,
+    "macro_f1": 0.701998807995232,
+    "per_class_precision": {
+      "non_controversial": 0.701195219123506,
+      "controversial": 0.7028112449799196
+    },
+    "per_class_recall": {
+      "non_controversial": 0.704,
+      "controversial": 0.7
+    },
+    "per_class_f1": {
+      "non_controversial": 0.7025948103792415,
+      "controversial": 0.7014028056112224
+    },
+    "confusion_matrix": [
+      [
+        1056,
+        444
+      ],
+      [
+        450,
+        1050
+      ]
+    ],
+    "roc_auc": 0.7698506666666667,
+    "loss": 0.5938538562245667
+  },
+  "epoch_logs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6610625487901807,
+      "val_loss": 0.5899046457757553,
+      "val_accuracy": 0.697,
+      "val_macro_f1": 0.6969991583309953,
+      "val_roc_auc": 0.7568866666666667,
+      "val_per_class_f1": {
+        "non_controversial": 0.6964941569282137,
+        "controversial": 0.6975041597337771
+      },
+      "mean_backbone_grad_norm": 6.319757513941612
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5018638341684526,
+      "val_loss": 0.5779409768041224,
+      "val_accuracy": 0.7196666666666667,
+      "val_macro_f1": 0.7196596581581206,
+      "val_roc_auc": 0.7857000000000001,
+      "val_per_class_f1": {
+        "non_controversial": 0.72106135986733,
+        "controversial": 0.7182579564489112
+      },
+      "mean_backbone_grad_norm": 7.988185871699167
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2917203323263778,
+      "val_loss": 0.7684019885621965,
+      "val_accuracy": 0.692,
+      "val_macro_f1": 0.6878963221306278,
+      "val_roc_auc": 0.7717426666666667,
+      "val_per_class_f1": {
+        "non_controversial": 0.6521084337349398,
+        "controversial": 0.7236842105263158
+      },
+      "mean_backbone_grad_norm": 12.698893198416485
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.13412909533398934,
+      "val_loss": 1.3235840844412645,
+      "val_accuracy": 0.7056666666666667,
+      "val_macro_f1": 0.7056522436266044,
+      "val_roc_auc": 0.7597182222222222,
+      "val_per_class_f1": {
+        "non_controversial": 0.7035918093319906,
+        "controversial": 0.7077126779212181
+      },
+      "mean_backbone_grad_norm": 15.549162078149388
+    }
+  ],
+  "val_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m0_full_5seed_len2560_fold00_inf_earlyfirst/seed_19/val_predictions.jsonl",
+  "test_predictions_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m0_full_5seed_len2560_fold00_inf_earlyfirst/seed_19/test_predictions.jsonl"
+}

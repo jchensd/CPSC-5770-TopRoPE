@@ -1,0 +1,82 @@
+[
+  {
+    "window_name": "0h",
+    "num_threads": 15033,
+    "finite_window_usable_rate": 1.0,
+    "mean_visible_comment_nodes": 0.0,
+    "median_visible_comment_nodes": 0.0,
+    "mean_visible_fraction_of_comments": 0.0,
+    "median_visible_fraction_of_comments": 0.0,
+    "mean_max_depth_visible": 0.0
+  },
+  {
+    "window_name": "12h",
+    "num_threads": 15033,
+    "finite_window_usable_rate": 1.0,
+    "mean_visible_comment_nodes": 95.95263753076564,
+    "median_visible_comment_nodes": 56.0,
+    "mean_visible_fraction_of_comments": 0.7352247330311475,
+    "median_visible_fraction_of_comments": 0.7619047619047619,
+    "mean_max_depth_visible": 7.253708507949178
+  },
+  {
+    "window_name": "1h",
+    "num_threads": 15033,
+    "finite_window_usable_rate": 1.0,
+    "mean_visible_comment_nodes": 10.425530499567618,
+    "median_visible_comment_nodes": 8.0,
+    "mean_visible_fraction_of_comments": 0.11979166601359248,
+    "median_visible_fraction_of_comments": 0.08743169398907104,
+    "mean_max_depth_visible": 2.6060666533626025
+  },
+  {
+    "window_name": "24h",
+    "num_threads": 15033,
+    "finite_window_usable_rate": 1.0,
+    "mean_visible_comment_nodes": 124.37470897359144,
+    "median_visible_comment_nodes": 70.0,
+    "mean_visible_fraction_of_comments": 0.9216369409814302,
+    "median_visible_fraction_of_comments": 0.9472573839662447,
+    "mean_max_depth_visible": 8.181800039912194
+  },
+  {
+    "window_name": "2h",
+    "num_threads": 15033,
+    "finite_window_usable_rate": 1.0,
+    "mean_visible_comment_nodes": 19.96713896095257,
+    "median_visible_comment_nodes": 15.0,
+    "mean_visible_fraction_of_comments": 0.20757344083726656,
+    "median_visible_fraction_of_comments": 0.17073170731707318,
+    "mean_max_depth_visible": 3.7026541608461385
+  },
+  {
+    "window_name": "4h",
+    "num_threads": 15033,
+    "finite_window_usable_rate": 1.0,
+    "mean_visible_comment_nodes": 39.979578261158785,
+    "median_visible_comment_nodes": 27.0,
+    "mean_visible_fraction_of_comments": 0.36249831341342204,
+    "median_visible_fraction_of_comments": 0.3392857142857143,
+    "mean_max_depth_visible": 5.059868289762522
+  },
+  {
+    "window_name": "6h",
+    "num_threads": 15033,
+    "finite_window_usable_rate": 1.0,
+    "mean_visible_comment_nodes": 58.659948114148875,
+    "median_visible_comment_nodes": 37.0,
+    "mean_visible_fraction_of_comments": 0.48986874784123957,
+    "median_visible_fraction_of_comments": 0.4853963838664812,
+    "mean_max_depth_visible": 5.936672653495643
+  },
+  {
+    "window_name": "inf",
+    "num_threads": 15033,
+    "finite_window_usable_rate": 1.0,
+    "mean_visible_comment_nodes": 135.77070445020954,
+    "median_visible_comment_nodes": 75.0,
+    "mean_visible_fraction_of_comments": 1.0,
+    "median_visible_fraction_of_comments": 1.0,
+    "mean_max_depth_visible": 8.86350029934145
+  }
+]

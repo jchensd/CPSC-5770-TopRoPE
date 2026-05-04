@@ -1,0 +1,73 @@
+{
+  "variant": "m3",
+  "event": "controversy_hessel_lee",
+  "fold_name": "fold00",
+  "window_name": "inf",
+  "comment_selection_tag": "earlyfirst",
+  "evaluation_split": "dev_only",
+  "model_max_length": 2560,
+  "num_completed_seeds": 1,
+  "completed_seeds": [
+    13
+  ],
+  "latest_seed": 13,
+  "best_epoch": 2,
+  "checkpoint_path": "/gpfs/radev/pi/lafferty/jc4647/TopRoPE/data/processed/controversy_hessel_lee/models/m3_tree_only_single_gate_pilot_len2560_fold00_inf_earlyfirst/seed_13/best_model.pt",
+  "num_trainable_parameters": 17064715,
+  "frozen_config": {
+    "config_name": "m0_l4_d256_h4_lr1e4",
+    "hidden_size": 256,
+    "num_layers": 4,
+    "num_heads": 4,
+    "intermediate_size": 1024,
+    "dropout": 0.1,
+    "learning_rate": 0.0001,
+    "batch_size": 2,
+    "grad_accum_steps": 8,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "label_smoothing": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 8,
+    "patience": 2
+  },
+  "dev_macro_f1": 0.7054811507936509,
+  "dev_accuracy": 0.7086666666666667,
+  "dev_per_class_precision": {
+    "non_controversial": 0.6727373068432672,
+    "controversial": 0.7634680134680135
+  },
+  "dev_per_class_recall": {
+    "non_controversial": 0.8126666666666666,
+    "controversial": 0.6046666666666667
+  },
+  "dev_per_class_f1": {
+    "non_controversial": 0.7361111111111112,
+    "controversial": 0.6748511904761906
+  },
+  "final_structural_gate": 1.0088235139846802,
+  "final_order_bias_table": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "final_tree_distance_bias_table": [
+    -0.0016854377463459969,
+    0.010303018614649773,
+    -0.011156258173286915,
+    -0.005725963972508907,
+    0.006653277203440666,
+    0.0125748161226511
+  ],
+  "final_direction_bias_table": [
+    -0.0016854377463459969,
+    -0.0023952783085405827,
+    0.00801046658307314,
+    0.0022043525241315365
+  ]
+}
